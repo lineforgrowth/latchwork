@@ -2,13 +2,13 @@
 
 # Latchwork
 
-**[Try the live demo](https://lineforgrowth.github.io/latchwork/)**
+**[Try the live demo](https://lineforgrowth.github.io/latchwork/)** or [watch the 29-second trailer with sound](https://lineforgrowth.github.io/latchwork/trailer.mp4).
 
 Latchwork is a free library of 24 animated objects for games: doors, chests, levers, locks and machines. Each one is a GLB file with real moving parts, sound markers and simple colliders.
 
 Every clip starts and ends on a named state. A chest is `closed` or `open`, and a vault is `locked`, `unlocked` or `open`. You can play any clip that leaves the current state, and the pose always matches.
 
-![Six objects opening, closing, locking and lifting](viewer/demo.gif)
+[![Six objects opening, closing, locking and lifting](viewer/demo.gif)](https://lineforgrowth.github.io/latchwork/trailer.mp4)
 
 ## Use it
 

@@ -49,8 +49,7 @@ const cast = [
   ['scissor_lift', 2.0, -0.7, 1.55, -26, 'raise', 9], ['chest', -0.95, 0.5, 0.98, 20, 'open', 9], ['lever', 0.42, 0.75, 0.92, 14, 'pull', 0.42], ['padlock', -2.25, 0.75, 0.86, 30, 'unlock', 9],
   ['combination_lock', 1.42, 1.15, 0.6, -20, 'enter', 9], ['gear_engine', -2.0, -0.85, 1.0, 22, 'run', 0.4], ['guarded_button', -0.15, 1.75, 0.36, 24, 'lift', 9], ['valve', 3.15, 0.15, 0.9, -34, 'open', 2]
 ]
-window.cover = async (objects) => {
-  stage.resize(1800, 945, 1)
+async function gather(objects) {
   if (stage.current) stage.holder.clear()
   for (const [id, x, z, height, yaw, clip, time] of cast) {
     const o = objects.find((v) => v.id === id), gltf = await loader.loadAsync(`/library/${o.file}`), root = new T.Group()
@@ -69,10 +68,72 @@ window.cover = async (objects) => {
   }
   stage.wide()
   stage.camera.fov = 24
+}
+window.cover = async (objects) => {
+  stage.resize(1800, 945, 1)
+  await gather(objects)
   stage.camera.position.set(0.1, 2.3, 10.1)
   stage.camera.lookAt(0.1, 0.8, 0)
   stage.camera.updateProjectionMatrix()
   stage.render()
   return canvas.toDataURL('image/png')
+}
+// Trailer shots are drawn on a second canvas so captions sit on top of the picture.
+const sheet = document.createElement('canvas'), pen = sheet.getContext('2d')
+let shot, lettered = false
+const ease = (x) => x * x * (3 - 2 * x), mix = (a, b, x) => a + (b - a) * x, clamp = (x) => Math.min(1, Math.max(0, x))
+window.openShot = async (o) => {
+  if (!lettered) document.fonts.add(await new FontFace('Archivo', 'url(/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2)', { weight: '100 900', stretch: '62% 125%' }).load())
+  lettered = true
+  sheet.width = o.w
+  sheet.height = o.h
+  stage.resize(o.w, o.h, 1)
+  if (o.finale) { stage.camera.clearViewOffset(); await gather(o.objects); shot = { o }; return }
+  const gltf = await loader.loadAsync(o.file), it = stage.show(gltf.scene, o), m = new T.AnimationMixer(gltf.scene)
+  // Objects sit right of center, clear of the captions.
+  stage.camera.setViewOffset(o.w, o.h, -o.w * 0.075, 0, o.w, o.h)
+  shot = { o, it, m, clip: (name) => { const a = m.clipAction(T.AnimationClip.findByName(gltf.animations, name)); a.setLoop(T.LoopOnce); a.clampWhenFinished = true; return a } }
+}
+const words = (text, x, y, size, weight, stretch, color = '#15231d') => { pen.font = `${weight} ${size}px Archivo`; pen.fontStretch = stretch; pen.fillStyle = color; pen.fillText(text, x, y) }
+window.shotFrames = (from, to) => {
+  const { o, it, m, clip } = shot, out = []
+  for (let f = from; f < to; f++) {
+    const t = f / o.fps, k = t / o.seconds
+    if (o.finale) {
+      stage.camera.position.set(mix(-0.5, 0.1, ease(k)), 2.3, mix(12, 11.1, ease(k)))
+      stage.camera.lookAt(0.1, 0.68, 0)
+    } else {
+      const now = o.plan.findLast((p) => t >= p.at) ?? o.plan[0], a = clip(now.clip)
+      if (!a.isRunning() || shot.name !== now.clip) { m.stopAllAction(); a.play(); shot.name = now.clip }
+      const at = now.start + Math.max(0, t - now.at)
+      a.enabled = true
+      a.paused = false
+      a.time = now.loop ? at % now.duration : Math.min(at, now.duration - 1e-4)
+      m.update(0)
+      const yaw = (mix(o.yaw[0], o.yaw[1], ease(k)) * Math.PI) / 180, pitch = (o.pitch * Math.PI) / 180, d = 6.1 / mix(o.zoom[0], o.zoom[1], ease(k)), y = it.height * o.lift
+      stage.camera.position.set(Math.sin(yaw) * Math.cos(pitch) * d, y + Math.sin(pitch) * d, Math.cos(yaw) * Math.cos(pitch) * d)
+      stage.camera.lookAt(0, y, 0)
+      shot.state = !now.loop && at >= now.lands ? now.to : now.from
+    }
+    stage.render()
+    pen.globalAlpha = 1
+    pen.drawImage(canvas, 0, 0, o.w, o.h)
+    const u = o.w / 1920
+    if (o.title) { pen.globalAlpha = ease(clamp((t - 0.35) / 0.3)); words('Latchwork', 96 * u, 190 * u, 128 * u, 760, 'expanded'); words('24 animated objects for games', 102 * u, 250 * u, 40 * u, 480, 'normal'); pen.globalAlpha = 1 }
+    if (o.finale) {
+      pen.globalAlpha = ease(clamp((t - 0.25) / 0.35))
+      words('Latchwork', 96 * u, 1000 * u, 104 * u, 760, 'expanded')
+      pen.textAlign = 'right'
+      words('Free for any game', 1824 * u, 952 * u, 40 * u, 680, 'normal')
+      words('lineforgrowth.github.io/latchwork', 1824 * u, 1000 * u, 34 * u, 460, 'normal')
+      pen.textAlign = 'left'
+    } else {
+      words(o.name, 96 * u, 962 * u, 40 * u, 480, 'normal')
+      words(shot.state[0].toUpperCase() + shot.state.slice(1), 94 * u, 1022 * u, 62 * u, 760, 'expanded')
+    }
+    pen.globalAlpha = 1
+    out.push(sheet.toDataURL('image/jpeg', 0.94))
+  }
+  return out
 }
 window.ready = true

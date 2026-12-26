@@ -28,6 +28,22 @@ export async function openCamera(lanes = 3) {
     async filmAll(list) {
       return Promise.all(list.map(async (o, i) => (await pages[i % pages.length].evaluate((x) => window.film(x), { ...o, file: `/library/${o.id}.glb` })).map((d) => Buffer.from(d.split(',')[1], 'base64'))))
     },
+    // Films each shot on one page and hands every frame to `save` as it arrives.
+    async filmShots(list, save) {
+      const queue = list.map((o, i) => [o, i])
+      await Promise.all(pages.map(async (page) => {
+        while (queue.length) {
+          const [o, i] = queue.shift()
+          await page.evaluate((x) => window.openShot(x), o)
+          for (let f = 0; f < o.frames; f += 20) {
+            const got = await page.evaluate((a, b) => window.shotFrames(a, b), f, Math.min(o.frames, f + 20))
+            got.forEach((d, n) => save(i, f + n, Buffer.from(d.split(',')[1], 'base64')))
+          }
+          // The finale relights the stage, so its page takes no more shots.
+          if (o.finale) return
+        }
+      }))
+    },
     // Shares the shots between pages and returns them in order.
     async shootAll(list) {
       const out = []

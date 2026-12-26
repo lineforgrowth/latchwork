@@ -36,7 +36,7 @@ npm test
 node tools/sheet.mjs lever@pull:0@pull:0.4@pull:9
 ```
 
-The last command draws the clip at three moments into `.work/sheet.jpg`. It needs Google Chrome, as does `npm run stills`, which redraws the thumbnails.
+The last command draws the clip at three moments into `.work/sheet.jpg`. It needs Google Chrome, as does `npm run stills`, which redraws the thumbnails. `npm run trailer` films the trailer again and also needs ffmpeg.
 
 If the audit reports two parts passing through each other, move or reshape them. Add a `touch` pair only when one part really sits inside a socket in the other, and say so in a comment.
 

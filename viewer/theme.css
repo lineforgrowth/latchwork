@@ -23,8 +23,11 @@ h1 { font-size: clamp(2rem, 1.3rem + 2.3vw, 3.5rem); font-weight: 760; font-stre
 #note { margin-top: 14px; max-width: 34ch; font-size: 1.02rem; line-height: 1.42; color: #1c3027 }
 #hint { position: absolute; left: 36px; bottom: 18px; font-size: .87rem; color: #1f342a; transition: opacity .4s }
 #hint.done { opacity: 0 }
-#said { position: absolute; right: 30px; bottom: 16px; font-weight: 620; font-stretch: 108%; opacity: 0; transition: opacity .5s .5s }
+#said { position: absolute; right: 30px; bottom: 70px; font-weight: 620; font-stretch: 108%; opacity: 0; transition: opacity .5s .5s }
 #said.on { opacity: 1; transition: none }
+.view { position: absolute; right: 28px; bottom: 16px; display: flex; gap: 8px }
+.view .plain { width: 42px; height: 42px; padding: 0; justify-content: center }
+.view svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2 }
 #problem { position: absolute; inset: auto 36px 60px; background: var(--enamel); padding: 14px 16px; border-left: 5px solid var(--signal); max-width: 34rem }
 
 .top { position: absolute; top: 24px; right: 28px; display: flex; gap: 8px; align-items: center }
@@ -52,7 +55,7 @@ h1 { font-size: clamp(2rem, 1.3rem + 2.3vw, 3.5rem); font-weight: 760; font-stre
 #list a:focus-visible { outline-offset: 4px }
 #none { padding-top: 14px; color: var(--soft) }
 
-#deck { grid-area: deck; background: var(--enamel); padding: 16px 28px 18px; display: grid; gap: 14px; border-top: 1px solid #5c7c6e }
+#deck { grid-area: deck; background: var(--enamel); padding: 16px 28px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; border-top: 1px solid #5c7c6e }
 .work { display: flex; gap: 14px 28px; align-items: center; flex-wrap: wrap }
 #states { list-style: none; padding: 0; display: flex; align-items: center }
 #states li { display: flex; align-items: center; gap: 8px; color: var(--soft) }
@@ -71,6 +74,11 @@ h1 { font-size: clamp(2rem, 1.3rem + 2.3vw, 3.5rem); font-weight: 760; font-stre
 .round { width: 42px; height: 42px; flex: none; border-radius: 50%; background: var(--ink); color: var(--enamel); display: grid; place-items: center }
 .round:hover { background: #2c4337 }
 .round svg { width: 18px; height: 18px; fill: currentColor }
+.step { display: flex; align-items: center; gap: 4px }
+.step button:not(.round) { width: 36px; height: 42px; border-radius: 4px; display: grid; place-items: center }
+.step button:not(.round):hover { background: var(--plate) }
+.step button[aria-disabled=true] { color: #8a9a90; cursor: default }
+.step svg { width: 17px; height: 17px; fill: currentColor }
 .rail { position: relative; flex: 1; min-width: 90px; height: 42px }
 .rail input { position: absolute; inset: 0; width: 100%; height: 100%; appearance: none; background: none; cursor: pointer; margin: 0 }
 .rail input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--ink) var(--at, 0%), var(--line) var(--at, 0%)) }
@@ -81,6 +89,12 @@ h1 { font-size: clamp(2rem, 1.3rem + 2.3vw, 3.5rem); font-weight: 760; font-stre
 #ticks i { position: absolute; top: 5px; width: 2px; height: 9px; margin-left: -1px; background: var(--signal) }
 #clock { font-variant-numeric: tabular-nums; min-width: 6.4em; font-size: .92rem; color: var(--soft) }
 .set { display: flex; gap: 18px }
+.speed { border: 0; padding: 3px; display: flex; background: var(--plate); border-radius: 5px }
+.speed label { position: relative; cursor: pointer }
+.speed input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.speed span { display: grid; place-items: center; min-width: 46px; height: 34px; padding: 0 8px; border-radius: 3px; font-size: .92rem; font-variant-numeric: tabular-nums }
+.speed input:checked + span { background: var(--ink); color: var(--enamel); font-weight: 620 }
+.speed input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px }
 .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: .92rem; min-height: 40px; white-space: nowrap }
 .switch input { appearance: none; width: 34px; height: 20px; border-radius: 10px; background: #a9baae; position: relative; cursor: pointer; transition: background .15s }
 .switch input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .15s }
@@ -102,7 +116,7 @@ h2 { font-size: 1.6rem; font-weight: 740; font-stretch: 112%; letter-spacing: -.
 .wavs a { padding: 5px 0; text-underline-offset: 3px }
 pre { position: relative; background: var(--ink); color: #dfe9e1; padding: 15px 17px; border-radius: 4px; overflow-x: auto; font: 13px/1.6 ui-monospace, Menlo, Consolas, monospace }
 
-@media (max-width: 1180px) and (min-width: 861px) { .set { gap: 12px } main { grid-template-columns: 276px minmax(0, 1fr) } }
+@media (max-width: 1180px) and (min-width: 861px) { .time { flex-wrap: wrap; gap: 8px 16px } .set { width: 100% } main { grid-template-columns: 276px minmax(0, 1fr) } }
 @media (max-width: 860px) {
   main { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); grid-template-areas: 'stage' 'deck' }
   #library { position: fixed; inset: 0; z-index: 4; visibility: hidden; transform: translateY(24px); opacity: 0; transition: .2s; border: 0 }
@@ -117,13 +131,16 @@ pre { position: relative; background: var(--ink); color: #dfe9e1; padding: 15px 
   .top a { order: 0 }
   .title { top: 68px; left: 18px; max-width: calc(100% - 36px) }
   #note { margin-top: 8px; font-size: .93rem; max-width: 40ch }
-  #hint { left: 18px; bottom: 10px; right: 18px; font-size: .8rem }
-  #said { right: 18px; bottom: 34px }
+  #hint { left: 18px; bottom: 14px; right: 122px; font-size: .8rem }
+  .view { right: 14px; bottom: 12px }
+  #said { right: 18px; bottom: 64px }
   #deck { padding: 12px 16px max(12px, env(safe-area-inset-bottom)); gap: 8px }
   #actions { margin-left: 0; width: 100% }
   #actions button { flex: 1 1 auto; padding-inline: 12px }
   .time { flex-wrap: wrap; gap: 4px 12px }
-  .set { width: 100%; justify-content: space-between }
+  .set { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 6px }
+  .speed span { min-width: 40px; padding: 0 4px; font-size: .86rem }
+  .switch { font-size: .86rem; gap: 6px }
 }
 @media (max-height: 560px) { #note, #hint { display: none } .title { top: 14px } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }

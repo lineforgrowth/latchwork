@@ -41,7 +41,7 @@ ${fs.readFileSync('viewer/body.html', 'utf8').replace('Search 24 objects', `Sear
 `)
 fs.copyFileSync('NOTICE', 'dist/NOTICE.txt')
 fs.copyFileSync('node_modules/three/LICENSE', 'dist/three-LICENSE.txt')
-for (const f of ['theme.css', 'icon.svg', 'cover.jpg']) if (fs.existsSync(`viewer/${f}`)) fs.copyFileSync(`viewer/${f}`, `dist/${f}`)
+for (const f of ['theme.css', 'icon.svg', 'cover.jpg', 'trailer.mp4']) if (fs.existsSync(`viewer/${f}`)) fs.copyFileSync(`viewer/${f}`, `dist/${f}`)
 fs.copyFileSync('node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2', 'dist/archivo.woff2')
 fs.copyFileSync('node_modules/@fontsource-variable/archivo/LICENSE', 'dist/archivo-LICENSE.txt')
 fs.cpSync('viewer/thumbs', 'dist/thumbs', { recursive: true })

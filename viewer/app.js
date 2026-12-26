@@ -125,6 +125,7 @@ function refresh() {
   const c = object.clip
   $('ticks').replaceChildren(...(c?.events ?? []).map((e) => { const i = make('i', { title: e.label }); i.style.left = `${(e.time / c.duration) * 100}%`; return i }))
   $('scrub').disabled = !c
+  $('back').setAttribute('aria-disabled', !c)
 }
 function touch() {
   byHand = true
@@ -144,6 +145,27 @@ $('play').onclick = () => {
   else { const c = object.available.find((x) => !x.loop); if (c) object.play(c.id) }
   refresh()
 }
+// Moves one frame at a time. From rest, a step forward begins the first available clip.
+function step(way) {
+  if (!object || rewind || hand) return
+  touch()
+  if (!object.clip) {
+    const c = way > 0 && object.available[0]
+    if (!c || !object.play(c.id)) return
+  }
+  object.playing = false
+  const { duration } = object.clip, f = Math.round(object.time * 60) + way
+  // Past the last frame the clip lands on its state as usual.
+  if (f / 60 >= duration - 1e-4) { object.seek(duration); object.playing = true }
+  else object.seek(Math.max(0, f / 60), { silent: way < 0 })
+  refresh()
+}
+$('back').onclick = () => step(-1)
+$('next').onclick = () => step(1)
+$('home').onclick = () => { if (object) { frame(); dirty = true } }
+$('full').hidden = !document.fullscreenEnabled
+$('full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {})
+document.addEventListener('fullscreenchange', () => { const on = !!document.fullscreenElement; $('full').setAttribute('aria-label', on ? 'Leave full screen' : 'Full screen'); $('full').title = on ? 'Leave full screen (F)' : 'Full screen (F)' })
 $('scrub').oninput = () => { touch(); if (object.clip) { object.playing = false; object.seek((($('scrub').value / 1000) * object.clip.duration), { silent: true }); dirty = true } }
 $('demo').checked = !calm
 $('demo').onchange = () => { byHand = false; demoAt = 0; if (object?.clip) object.playing = true }
@@ -196,9 +218,11 @@ orbit.addEventListener('start', () => $('hint').classList.add('done'))
 orbit.addEventListener('change', () => (dirty = true))
 
 addEventListener('keydown', (e) => {
-  if (e.target.matches('input:not([type=checkbox]):not([type=range]), dialog *') || e.metaKey || e.ctrlKey || e.altKey) return
+  if (e.target.matches?.('input:not([type=checkbox]):not([type=range]), dialog *') || e.metaKey || e.ctrlKey || e.altKey) return
   if (e.key === 'Escape' && $('library').classList.contains('open')) return drawer(false)
   if (e.key === ' ' && !e.target.closest('button, a, input')) { e.preventDefault(); $('play').click() }
+  const tap = { ',': 'back', '.': 'next', r: 'home', f: 'full' }[e.key.toLowerCase()]
+  if (tap && !$('dialog').open) $(tap).click()
   if (/^[1-9]$/.test(e.key)) $('actions').children[e.key - 1]?.click()
   if (e.target === canvas && e.key.startsWith('Arrow')) {
     e.preventDefault()
@@ -258,7 +282,7 @@ function tick(now) {
   }
   const before = object.clip, t = object.time
   if (rewind) { if (object.time < 0.01) { rewind = false; object.cancel(); refresh() } else { object.seek(object.time - Math.max(0.6, object.time * 6) * dt, { silent: true }); dirty = true } }
-  object.speed = $('slow').checked ? 0.25 : 1
+  object.speed = +document.querySelector('[name=speed]:checked').value
   object.update(dt)
   if (object.clip !== before) refresh()
   if (object.time !== t) dirty = true
