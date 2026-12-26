@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.work/
+.claude/
+.DS_Store
+.godot/
+*.blend[0-9]
+godot/library/
+*.uid
+*.import

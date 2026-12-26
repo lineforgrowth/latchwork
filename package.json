@@ -1,0 +1,56 @@
+{
+  "name": "latchwork",
+  "version": "1.0.0",
+  "description": "Animated doors, chests, levers, locks and machines for games. Every clip starts and ends on a named state.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "exports": {
+    ".": "./runtime/latchwork.js",
+    "./catalog.json": "./library/catalog.json",
+    "./library/*": "./library/*"
+  },
+  "files": [
+    "runtime",
+    "library",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "assets": "node tools/textures.mjs && node tools/sounds.mjs && node tools/export.mjs",
+    "site": "node tools/build.mjs",
+    "stills": "node tools/stills.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "audit": "node tools/audit.mjs",
+    "dev": "node tools/build.mjs && node tools/serve.mjs",
+    "test:godot": "node tools/godot.mjs",
+    "test:blender": "HOME=/tmp blender -b --factory-startup --python-exit-code 1 --python tools/blender.py"
+  },
+  "peerDependencies": {
+    "three": ">=0.160.0"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^6.0.0",
+    "@gltf-transform/core": "^4.5.1",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "puppeteer-core": "^26.3.0",
+    "rolldown": "^1.6.0",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0",
+    "three-mesh-bvh": "^0.10.1"
+  },
+  "repository": "github:lineforgrowth/latchwork",
+  "homepage": "https://lineforgrowth.github.io/latchwork/",
+  "keywords": [
+    "three",
+    "gltf",
+    "glb",
+    "game-assets",
+    "animation",
+    "godot",
+    "blender",
+    "props"
+  ]
+}

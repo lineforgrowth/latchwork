@@ -1,0 +1,53 @@
+<a class="skip" href="#deck">Skip to controls</a>
+<main>
+  <section id="stage" aria-label="3D view">
+    <canvas id="canvas" tabindex="0" role="img" aria-describedby="note hint"></canvas>
+    <div class="title">
+      <h1 id="name"></h1>
+      <p id="note"></p>
+    </div>
+    <p id="hint">Drag the object to work it by hand. Drag the background to turn the view.</p>
+    <p id="said" role="status" aria-live="polite"></p>
+    <p id="problem" role="alert" hidden></p>
+  </section>
+
+  <section id="deck" aria-label="Controls" tabindex="-1">
+    <div class="work">
+      <ol id="states" aria-label="States"></ol>
+      <div id="actions" role="group" aria-label="Actions"></div>
+    </div>
+    <div class="time">
+      <button id="play" class="round" aria-label="Pause"></button>
+      <div class="rail">
+        <div id="ticks" aria-hidden="true"></div>
+        <input id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Clip position" />
+      </div>
+      <output id="clock" for="scrub"></output>
+      <div class="set">
+        <label class="switch"><input id="slow" type="checkbox" /><span>Slow motion</span></label>
+        <label class="switch"><input id="demo" type="checkbox" /><span>Auto demo</span></label>
+        <label class="switch"><input id="sound" type="checkbox" checked /><span>Sound</span></label>
+      </div>
+    </div>
+  </section>
+
+  <aside id="library" aria-label="Library">
+    <header>
+      <div class="brand"><img src="./icon.svg" alt="" width="34" height="34" /><strong>Latchwork</strong></div>
+      <button id="shut" class="plain">Close</button>
+      <label class="find"><span class="sr">Search objects</span><input id="search" type="search" placeholder="Search 24 objects" autocomplete="off" /></label>
+    </header>
+    <nav id="list" aria-label="Objects"></nav>
+  </aside>
+
+  <div class="top">
+    <button id="browse" class="plain" aria-controls="library" aria-expanded="false">All objects</button>
+    <a class="plain" href="https://github.com/lineforgrowth/latchwork">GitHub</a>
+    <button id="export" class="brass">Download</button>
+  </div>
+</main>
+<dialog id="dialog" aria-labelledby="dialogName">
+  <form method="dialog"><h2 id="dialogName"></h2><button class="plain" aria-label="Close">Close</button></form>
+  <div id="files"></div>
+</dialog>
+<noscript>Latchwork needs JavaScript to show its 3D objects.</noscript>

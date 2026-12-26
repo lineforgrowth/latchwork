@@ -1,0 +1,4982 @@
+{
+ "schema": "latchwork/1",
+ "rate": 60,
+ "units": "meters",
+ "up": "+Y",
+ "front": "+Z",
+ "groups": [
+  "Doors",
+  "Containers",
+  "Controls",
+  "Locks",
+  "Machines"
+ ],
+ "objects": [
+  {
+   "id": "door",
+   "name": "Plank door",
+   "group": "Doors",
+   "note": "The ring lifts a drop latch off its keeper, then the leaf drags on its straps.",
+   "file": "door.glb",
+   "bytes": 652564,
+   "triangles": 3572,
+   "parts": [
+    "frame",
+    "leaf",
+    "ring",
+    "latch"
+   ],
+   "states": [
+    "closed",
+    "open"
+   ],
+   "start": "closed",
+   "view": {
+    "yaw": 22,
+    "pitch": 7
+   },
+   "bounds": [
+    [
+     -0.756,
+     0,
+     -0.225
+    ],
+    [
+     0.71,
+     2.28,
+     1.049
+    ]
+   ],
+   "clips": [
+    {
+     "id": "open",
+     "label": "Open",
+     "note": "Lift, ease, swing.",
+     "from": "closed",
+     "to": "open",
+     "loop": false,
+     "frames": 137,
+     "duration": 2.2833,
+     "events": [
+      {
+       "id": "latch_lifts",
+       "label": "Latch lifts",
+       "time": 0.12,
+       "frame": 7,
+       "sound": "latch",
+       "gain": 1
+      },
+      {
+       "id": "hinges_creak",
+       "label": "Hinges creak",
+       "time": 0.3,
+       "frame": 18,
+       "sound": "creak",
+       "gain": 1
+      },
+      {
+       "id": "way_is_clear",
+       "label": "Way is clear",
+       "time": 1.1,
+       "frame": 66,
+       "sound": null,
+       "gain": 1
+      },
+      {
+       "id": "leaf_stops",
+       "label": "Leaf stops",
+       "time": 1.96,
+       "frame": 118,
+       "sound": "thudWood",
+       "gain": 0.35
+      }
+     ]
+    },
+    {
+     "id": "close",
+     "label": "Close",
+     "note": "Swings home and latches.",
+     "from": "open",
+     "to": "closed",
+     "loop": false,
+     "frames": 86,
+     "duration": 1.4333,
+     "events": [
+      {
+       "id": "hinges_creak",
+       "label": "Hinges creak",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "creak",
+       "gain": 0.5
+      },
+      {
+       "id": "leaf_meets_the_frame",
+       "label": "Leaf meets the frame",
+       "time": 1.12,
+       "frame": 67,
+       "sound": "thudWood",
+       "gain": 1
+      },
+      {
+       "id": "latch_drops",
+       "label": "Latch drops",
+       "time": 1.24,
+       "frame": 74,
+       "sound": "latch",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "locked",
+     "label": "Try the ring",
+     "note": "Barred from the other side.",
+     "from": "closed",
+     "to": "closed",
+     "loop": false,
+     "frames": 69,
+     "duration": 1.15,
+     "events": [
+      {
+       "id": "door_holds",
+       "label": "Door holds",
+       "time": 0.12,
+       "frame": 7,
+       "sound": "rattle",
+       "gain": 1
+      },
+      {
+       "id": "door_holds_again",
+       "label": "Door holds again",
+       "time": 0.34,
+       "frame": 20,
+       "sound": "rattle",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "kick",
+     "label": "Kick in",
+     "note": "The latch jumps and the leaf hits the wall.",
+     "from": "closed",
+     "to": "open",
+     "loop": false,
+     "frames": 69,
+     "duration": 1.15,
+     "events": [
+      {
+       "id": "latch_breaks_loose",
+       "label": "Latch breaks loose",
+       "time": 0.02,
+       "frame": 1,
+       "sound": "thudWood",
+       "gain": 1
+      },
+      {
+       "id": "leaf_hits_the_wall",
+       "label": "Leaf hits the wall",
+       "time": 0.32,
+       "frame": 19,
+       "sound": "thudWood",
+       "gain": 0.8
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "frame",
+     "size": [
+      0.13,
+      2.28,
+      0.16
+     ],
+     "center": [
+      -0.567,
+      1.14,
+      -0.075
+     ]
+    },
+    {
+     "part": "frame",
+     "size": [
+      0.13,
+      2.28,
+      0.16
+     ],
+     "center": [
+      0.567,
+      1.14,
+      -0.075
+     ]
+    },
+    {
+     "part": "frame",
+     "size": [
+      1,
+      0.16,
+      0.16
+     ],
+     "center": [
+      0,
+      2.2,
+      -0.075
+     ]
+    },
+    {
+     "part": "leaf",
+     "size": [
+      0.99257,
+      2.04,
+      0.111
+     ],
+     "center": [
+      0.47971,
+      1.02,
+      -0.0385
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vault",
+   "name": "Vault door",
+   "group": "Doors",
+   "note": "The wheel draws eight bolts. The door rolls clear of its seat on a carriage before two tonnes start to swing.",
+   "file": "vault.glb",
+   "bytes": 749692,
+   "triangles": 12784,
+   "parts": [
+    "frame",
+    "carriage",
+    "door",
+    "wheel",
+    "bolt_1",
+    "bolt_2",
+    "bolt_3",
+    "bolt_4",
+    "bolt_5",
+    "bolt_6",
+    "bolt_7",
+    "bolt_8"
+   ],
+   "states": [
+    "locked",
+    "unlocked",
+    "open"
+   ],
+   "start": "locked",
+   "view": {
+    "yaw": 24,
+    "pitch": 8
+   },
+   "bounds": [
+    [
+     -2.02,
+     0,
+     -0.2
+    ],
+    [
+     1.45,
+     2.6,
+     3.065
+    ]
+   ],
+   "clips": [
+    {
+     "id": "unlock",
+     "label": "Unlock",
+     "note": "The wheel sticks, then spins freely.",
+     "from": "locked",
+     "to": "unlocked",
+     "loop": false,
+     "frames": 160,
+     "duration": 2.6667,
+     "events": [
+      {
+       "id": "wheel_sticks",
+       "label": "Wheel sticks",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "clank",
+       "gain": 0.5
+      },
+      {
+       "id": "bolts_draw",
+       "label": "Bolts draw",
+       "time": 0.5,
+       "frame": 30,
+       "sound": "slideMetal",
+       "gain": 1
+      },
+      {
+       "id": "bolts_stop",
+       "label": "Bolts stop",
+       "time": 2.05,
+       "frame": 123,
+       "sound": "thudMetal",
+       "gain": 0.8
+      }
+     ]
+    },
+    {
+     "id": "open",
+     "label": "Swing open",
+     "note": "Slow to start and slow to stop.",
+     "from": "unlocked",
+     "to": "open",
+     "loop": false,
+     "frames": 264,
+     "duration": 4.4,
+     "events": [
+      {
+       "id": "seal_breaks",
+       "label": "Seal breaks",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "hiss",
+       "gain": 1
+      },
+      {
+       "id": "carriage_rolls",
+       "label": "Carriage rolls",
+       "time": 0.3,
+       "frame": 18,
+       "sound": "motor",
+       "gain": 0.6
+      },
+      {
+       "id": "door_swings",
+       "label": "Door swings",
+       "time": 1.15,
+       "frame": 69,
+       "sound": "groan",
+       "gain": 0.8
+      },
+      {
+       "id": "way_is_clear",
+       "label": "Way is clear",
+       "time": 2.6,
+       "frame": 156,
+       "sound": null,
+       "gain": 1
+      },
+      {
+       "id": "door_settles",
+       "label": "Door settles",
+       "time": 3.8,
+       "frame": 228,
+       "sound": "thudMetal",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": "close",
+     "label": "Swing shut",
+     "note": "Swings home, then seats.",
+     "from": "open",
+     "to": "unlocked",
+     "loop": false,
+     "frames": 224,
+     "duration": 3.7333,
+     "events": [
+      {
+       "id": "door_swings",
+       "label": "Door swings",
+       "time": 0.1,
+       "frame": 6,
+       "sound": "groan",
+       "gain": 0.8
+      },
+      {
+       "id": "carriage_rolls",
+       "label": "Carriage rolls",
+       "time": 2.62,
+       "frame": 157,
+       "sound": "motor",
+       "gain": 0.6
+      },
+      {
+       "id": "door_seats",
+       "label": "Door seats",
+       "time": 3.58,
+       "frame": 215,
+       "sound": "thudMetal",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "lock",
+     "label": "Lock",
+     "note": "Spun hard, stops dead.",
+     "from": "unlocked",
+     "to": "locked",
+     "loop": false,
+     "frames": 105,
+     "duration": 1.75,
+     "events": [
+      {
+       "id": "bolts_throw",
+       "label": "Bolts throw",
+       "time": 0.2,
+       "frame": 12,
+       "sound": "slideMetal",
+       "gain": 1
+      },
+      {
+       "id": "bolts_seat",
+       "label": "Bolts seat",
+       "time": 1.18,
+       "frame": 71,
+       "sound": "thudMetal",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "locked",
+     "label": "Try the wheel",
+     "note": "Two hard pulls against the bolts.",
+     "from": "locked",
+     "to": "locked",
+     "loop": false,
+     "frames": 71,
+     "duration": 1.1833,
+     "events": [
+      {
+       "id": "wheel_jams",
+       "label": "Wheel jams",
+       "time": 0.12,
+       "frame": 7,
+       "sound": "clank",
+       "gain": 1
+      },
+      {
+       "id": "wheel_jams_again",
+       "label": "Wheel jams again",
+       "time": 0.48,
+       "frame": 29,
+       "sound": "clank",
+       "gain": 1
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "frame",
+     "size": [
+      0.46,
+      2.6,
+      0.4
+     ],
+     "center": [
+      -1.22,
+      1.3,
+      0
+     ]
+    },
+    {
+     "part": "frame",
+     "size": [
+      0.46,
+      2.6,
+      0.4
+     ],
+     "center": [
+      1.22,
+      1.3,
+      0
+     ]
+    },
+    {
+     "part": "frame",
+     "size": [
+      2,
+      0.31,
+      0.4
+     ],
+     "center": [
+      0,
+      2.445,
+      0
+     ]
+    },
+    {
+     "part": "frame",
+     "size": [
+      2,
+      0.31,
+      0.4
+     ],
+     "center": [
+      0,
+      0.155,
+      0
+     ]
+    },
+    {
+     "part": "door",
+     "size": [
+      2.47,
+      2.16,
+      0.52
+     ],
+     "center": [
+      1.135,
+      0,
+      -0.16
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blast_door",
+   "name": "Blast door",
+   "group": "Doors",
+   "note": "The rotor unlocks the halves, both leaves back off their seal, then they run into the walls.",
+   "file": "blast_door.glb",
+   "bytes": 586728,
+   "triangles": 6028,
+   "parts": [
+    "light",
+    "frame",
+    "leaf_l",
+    "leaf_r",
+    "rotor"
+   ],
+   "states": [
+    "closed",
+    "open"
+   ],
+   "start": "closed",
+   "view": {
+    "yaw": 20,
+    "pitch": 6
+   },
+   "bounds": [
+    [
+     -1.86,
+     -0.05,
+     -0.225
+    ],
+    [
+     1.86,
+     2.625,
+     0.28
+    ]
+   ],
+   "clips": [
+    {
+     "id": "open",
+     "label": "Open",
+     "note": "Turn, crack, run.",
+     "from": "closed",
+     "to": "open",
+     "loop": false,
+     "frames": 107,
+     "duration": 1.7833,
+     "events": [
+      {
+       "id": "rotor_turns",
+       "label": "Rotor turns",
+       "time": 0.12,
+       "frame": 7,
+       "sound": "servo",
+       "gain": 1
+      },
+      {
+       "id": "signal_turns_green",
+       "label": "Signal turns green",
+       "time": 0.44,
+       "frame": 26,
+       "sound": "beep",
+       "gain": 1
+      },
+      {
+       "id": "seal_breaks",
+       "label": "Seal breaks",
+       "time": 0.57,
+       "frame": 34,
+       "sound": "hiss",
+       "gain": 1
+      },
+      {
+       "id": "leaves_run",
+       "label": "Leaves run",
+       "time": 0.88,
+       "frame": 53,
+       "sound": "whoosh",
+       "gain": 1
+      },
+      {
+       "id": "way_is_clear",
+       "label": "Way is clear",
+       "time": 1.25,
+       "frame": 75,
+       "sound": null,
+       "gain": 1
+      },
+      {
+       "id": "leaves_stop",
+       "label": "Leaves stop",
+       "time": 1.56,
+       "frame": 94,
+       "sound": "thudMetal",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "id": "close",
+     "label": "Close",
+     "note": "Shuts hard and locks.",
+     "from": "open",
+     "to": "closed",
+     "loop": false,
+     "frames": 95,
+     "duration": 1.5833,
+     "events": [
+      {
+       "id": "signal_turns_red",
+       "label": "Signal turns red",
+       "time": 0.02,
+       "frame": 1,
+       "sound": "deny",
+       "gain": 0.7
+      },
+      {
+       "id": "leaves_run",
+       "label": "Leaves run",
+       "time": 0.2,
+       "frame": 12,
+       "sound": "whoosh",
+       "gain": 1
+      },
+      {
+       "id": "leaves_meet",
+       "label": "Leaves meet",
+       "time": 0.86,
+       "frame": 52,
+       "sound": "thudMetal",
+       "gain": 1
+      },
+      {
+       "id": "rotor_locks",
+       "label": "Rotor locks",
+       "time": 1.1,
+       "frame": 66,
+       "sound": "servo",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "denied",
+     "label": "Access denied",
+     "note": "The rotor tries and returns.",
+     "from": "closed",
+     "to": "closed",
+     "loop": false,
+     "frames": 62,
+     "duration": 1.0333,
+     "events": [
+      {
+       "id": "access_denied",
+       "label": "Access denied",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "deny",
+       "gain": 1
+      },
+      {
+       "id": "rotor_jams",
+       "label": "Rotor jams",
+       "time": 0.13,
+       "frame": 8,
+       "sound": "clank",
+       "gain": 0.6
+      },
+      {
+       "id": "rotor_jams_again",
+       "label": "Rotor jams again",
+       "time": 0.5,
+       "frame": 30,
+       "sound": "clank",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": "emergency",
+     "label": "Emergency shut",
+     "note": "A third of the time, with rebound.",
+     "from": "open",
+     "to": "closed",
+     "loop": false,
+     "frames": 57,
+     "duration": 0.95,
+     "events": [
+      {
+       "id": "signal_turns_red",
+       "label": "Signal turns red",
+       "time": 0.02,
+       "frame": 1,
+       "sound": "deny",
+       "gain": 1
+      },
+      {
+       "id": "leaves_slam",
+       "label": "Leaves slam",
+       "time": 0.29,
+       "frame": 17,
+       "sound": "thudMetal",
+       "gain": 1
+      },
+      {
+       "id": "rotor_locks",
+       "label": "Rotor locks",
+       "time": 0.54,
+       "frame": 32,
+       "sound": "clank",
+       "gain": 1
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "frame",
+     "size": [
+      0.97,
+      2.6,
+      0.4
+     ],
+     "center": [
+      -1.375,
+      1.3,
+      0
+     ]
+    },
+    {
+     "part": "frame",
+     "size": [
+      0.97,
+      2.6,
+      0.4
+     ],
+     "center": [
+      1.375,
+      1.3,
+      0
+     ]
+    },
+    {
+     "part": "frame",
+     "size": [
+      1.78,
+      0.44,
+      0.4
+     ],
+     "center": [
+      0,
+      2.38,
+      0
+     ]
+    },
+    {
+     "part": "leaf_l",
+     "size": [
+      1.0675,
+      2.14,
+      0.1702
+     ],
+     "center": [
+      -0.40625,
+      1.09,
+      0
+     ]
+    },
+    {
+     "part": "leaf_r",
+     "size": [
+      1.0675,
+      2.14,
+      0.1702
+     ],
+     "center": [
+      0.40625,
+      1.09,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "portcullis",
+   "name": "Portcullis",
+   "group": "Doors",
+   "note": "Two counterweights and a pair of chains. It climbs in hauls and comes down all at once.",
+   "file": "portcullis.glb",
+   "bytes": 1609132,
+   "triangles": 16812,
+   "parts": [
+    "gatehouse",
+    "gate",
+    "pulley_l",
+    "weight_l",
+    "chain_l_0",
+    "chain_l_1",
+    "chain_l_2",
+    "chain_l_3",
+    "chain_l_4",
+    "chain_l_5",
+    "chain_l_6",
+    "chain_l_7",
+    "chain_l_8",
+    "chain_l_9",
+    "chain_l_10",
+    "chain_l_11",
+    "chain_l_12",
+    "chain_l_13",
+    "chain_l_14",
+    "chain_l_15",
+    "chain_l_16",
+    "chain_l_17",
+    "chain_l_18",
+    "chain_l_19",
+    "chain_l_20",
+    "chain_l_21",
+    "chain_l_22",
+    "chain_l_23",
+    "chain_l_24",
+    "chain_l_25",
+    "chain_l_26",
+    "pulley_r",
+    "weight_r",
+    "chain_r_0",
+    "chain_r_1",
+    "chain_r_2",
+    "chain_r_3",
+    "chain_r_4",
+    "chain_r_5",
+    "chain_r_6",
+    "chain_r_7",
+    "chain_r_8",
+    "chain_r_9",
+    "chain_r_10",
+    "chain_r_11",
+    "chain_r_12",
+    "chain_r_13",
+    "chain_r_14",
+    "chain_r_15",
+    "chain_r_16",
+    "chain_r_17",
+    "chain_r_18",
+    "chain_r_19",
+    "chain_r_20",
+    "chain_r_21",
+    "chain_r_22",
+    "chain_r_23",
+    "chain_r_24",
+    "chain_r_25",
+    "chain_r_26"
+   ],
+   "states": [
+    "down",
+    "up"
+   ],
+   "start": "down",
+   "view": {
+    "yaw": 27,
+    "pitch": 6
+   },
+   "bounds": [
+    [
+     -1.61,
+     0,
+     -0.6
+    ],
+    [
+     1.61,
+     4.225,
+     0.325
+    ]
+   ],
+   "clips": [
+    {
+     "id": "raise",
+     "label": "Raise",
+     "note": "Four hauls on the winch.",
+     "from": "down",
+     "to": "up",
+     "loop": false,
+     "frames": 181,
+     "duration": 3.0167,
+     "events": [
+      {
+       "id": "chains_take_the_load",
+       "label": "Chains take the load",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "chain",
+       "gain": 1
+      },
+      {
+       "id": "second_haul",
+       "label": "Second haul",
+       "time": 0.78,
+       "frame": 47,
+       "sound": "chain",
+       "gain": 1
+      },
+      {
+       "id": "third_haul",
+       "label": "Third haul",
+       "time": 1.52,
+       "frame": 91,
+       "sound": "chain",
+       "gain": 1
+      },
+      {
+       "id": "way_is_clear",
+       "label": "Way is clear",
+       "time": 1.6,
+       "frame": 96,
+       "sound": null,
+       "gain": 1
+      },
+      {
+       "id": "last_haul",
+       "label": "Last haul",
+       "time": 2.26,
+       "frame": 136,
+       "sound": "chain",
+       "gain": 1
+      },
+      {
+       "id": "gate_holds",
+       "label": "Gate holds",
+       "time": 2.86,
+       "frame": 172,
+       "sound": "clank",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "drop",
+     "label": "Drop",
+     "note": "Free fall with two bounces.",
+     "from": "up",
+     "to": "down",
+     "loop": false,
+     "frames": 62,
+     "duration": 1.0333,
+     "events": [
+      {
+       "id": "chains_let_go",
+       "label": "Chains let go",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "chain",
+       "gain": 1
+      },
+      {
+       "id": "spikes_hit_stone",
+       "label": "Spikes hit stone",
+       "time": 0.68,
+       "frame": 41,
+       "sound": "thudStone",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "lower",
+     "label": "Lower",
+     "note": "A controlled descent.",
+     "from": "up",
+     "to": "down",
+     "loop": false,
+     "frames": 169,
+     "duration": 2.8167,
+     "events": [
+      {
+       "id": "chains_run",
+       "label": "Chains run",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "chain",
+       "gain": 1
+      },
+      {
+       "id": "chains_run_on",
+       "label": "Chains run on",
+       "time": 1.3,
+       "frame": 78,
+       "sound": "chain",
+       "gain": 0.7
+      },
+      {
+       "id": "spikes_touch_down",
+       "label": "Spikes touch down",
+       "time": 2.68,
+       "frame": 161,
+       "sound": "thudStone",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "id": "shake",
+     "label": "Shake",
+     "note": "Someone tests it from below.",
+     "from": "down",
+     "to": "down",
+     "loop": false,
+     "frames": 40,
+     "duration": 0.6667,
+     "events": [
+      {
+       "id": "gate_knocks",
+       "label": "Gate knocks",
+       "time": 0.17,
+       "frame": 10,
+       "sound": "rattle",
+       "gain": 1
+      },
+      {
+       "id": "gate_knocks_again",
+       "label": "Gate knocks again",
+       "time": 0.48,
+       "frame": 29,
+       "sound": "thudStone",
+       "gain": 0.4
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "gatehouse",
+     "size": [
+      0.72,
+      2.34,
+      0.62
+     ],
+     "center": [
+      -1.24,
+      1.17,
+      0
+     ]
+    },
+    {
+     "part": "gatehouse",
+     "size": [
+      0.72,
+      2.34,
+      0.62
+     ],
+     "center": [
+      1.24,
+      1.17,
+      0
+     ]
+    },
+    {
+     "part": "gatehouse",
+     "size": [
+      1.8,
+      0.42,
+      0.62
+     ],
+     "center": [
+      0,
+      2.135,
+      0
+     ]
+    },
+    {
+     "part": "gate",
+     "size": [
+      1.86,
+      1.98,
+      0.12016
+     ],
+     "center": [
+      0,
+      0.99,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hatch",
+   "name": "Cellar hatch",
+   "group": "Doors",
+   "note": "Hauled up by the ring, tipped past vertical and caught by a stay.",
+   "file": "hatch.glb",
+   "bytes": 700504,
+   "triangles": 2528,
+   "parts": [
+    "curb",
+    "lid",
+    "ring"
+   ],
+   "states": [
+    "closed",
+    "open"
+   ],
+   "start": "closed",
+   "view": {
+    "yaw": 32,
+    "pitch": 24
+   },
+   "bounds": [
+    [
+     -0.679,
+     0,
+     -0.798
+    ],
+    [
+     0.679,
+     1.216,
+     0.679
+    ]
+   ],
+   "clips": [
+    {
+     "id": "open",
+     "label": "Open",
+     "note": "Heavy first, weightless at the top.",
+     "from": "closed",
+     "to": "open",
+     "loop": false,
+     "frames": 141,
+     "duration": 2.35,
+     "events": [
+      {
+       "id": "ring_lifts",
+       "label": "Ring lifts",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "clank",
+       "gain": 0.4
+      },
+      {
+       "id": "boards_part",
+       "label": "Boards part",
+       "time": 0.26,
+       "frame": 16,
+       "sound": "creak",
+       "gain": 1
+      },
+      {
+       "id": "way_is_clear",
+       "label": "Way is clear",
+       "time": 1.1,
+       "frame": 66,
+       "sound": null,
+       "gain": 1
+      },
+      {
+       "id": "stay_catches",
+       "label": "Stay catches",
+       "time": 1.6,
+       "frame": 96,
+       "sound": "thudWood",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": "close",
+     "label": "Close",
+     "note": "Let go at the top.",
+     "from": "open",
+     "to": "closed",
+     "loop": false,
+     "frames": 72,
+     "duration": 1.2,
+     "events": [
+      {
+       "id": "hinges_turn",
+       "label": "Hinges turn",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "creak",
+       "gain": 0.4
+      },
+      {
+       "id": "hatch_slams",
+       "label": "Hatch slams",
+       "time": 0.8,
+       "frame": 48,
+       "sound": "thudWood",
+       "gain": 1
+      },
+      {
+       "id": "ring_drops",
+       "label": "Ring drops",
+       "time": 0.98,
+       "frame": 59,
+       "sound": "clank",
+       "gain": 0.4
+      }
+     ]
+    },
+    {
+     "id": "knock",
+     "label": "Knock from below",
+     "note": "Three blows, each harder.",
+     "from": "closed",
+     "to": "closed",
+     "loop": false,
+     "frames": 83,
+     "duration": 1.3833,
+     "events": [
+      {
+       "id": "first_knock",
+       "label": "First knock",
+       "time": 0.17,
+       "frame": 10,
+       "sound": "thudWood",
+       "gain": 0.4
+      },
+      {
+       "id": "second_knock",
+       "label": "Second knock",
+       "time": 0.46,
+       "frame": 28,
+       "sound": "thudWood",
+       "gain": 0.6
+      },
+      {
+       "id": "third_knock",
+       "label": "Third knock",
+       "time": 0.82,
+       "frame": 49,
+       "sound": "thudWood",
+       "gain": 1
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "curb",
+     "size": [
+      1.36,
+      0.24,
+      0.17
+     ],
+     "center": [
+      0,
+      0.12,
+      0.594
+     ]
+    },
+    {
+     "part": "curb",
+     "size": [
+      1.36,
+      0.24,
+      0.17
+     ],
+     "center": [
+      0,
+      0.12,
+      -0.594
+     ]
+    },
+    {
+     "part": "curb",
+     "size": [
+      0.17,
+      0.24,
+      1.02
+     ],
+     "center": [
+      0.594,
+      0.12,
+      0
+     ]
+    },
+    {
+     "part": "curb",
+     "size": [
+      0.17,
+      0.24,
+      1.02
+     ],
+     "center": [
+      -0.594,
+      0.12,
+      0
+     ]
+    },
+    {
+     "part": "lid",
+     "size": [
+      0.968,
+      0.091,
+      1.0045
+     ],
+     "center": [
+      0,
+      0.0005,
+      0.48725
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chest",
+   "name": "Treasure chest",
+   "group": "Containers",
+   "note": "The hasp flips clear first. The barrel lid drags on dry hinges, overruns and rocks back onto its stay.",
+   "file": "chest.glb",
+   "bytes": 1053244,
+   "triangles": 12374,
+   "parts": [
+    "body",
+    "loot",
+    "lid",
+    "hasp"
+   ],
+   "states": [
+    "closed",
+    "open"
+   ],
+   "start": "closed",
+   "view": {
+    "yaw": 28,
+    "pitch": 20
+   },
+   "bounds": [
+    [
+     -0.497,
+     0,
+     -0.622
+    ],
+    [
+     0.497,
+     1.05,
+     0.315
+    ]
+   ],
+   "clips": [
+    {
+     "id": "open",
+     "label": "Open",
+     "note": "A slow, heavy lift.",
+     "from": "closed",
+     "to": "open",
+     "loop": false,
+     "frames": 153,
+     "duration": 2.55,
+     "events": [
+      {
+       "id": "hasp_lifts",
+       "label": "Hasp lifts",
+       "time": 0.02,
+       "frame": 1,
+       "sound": "latch",
+       "gain": 1
+      },
+      {
+       "id": "lid_breaks_free",
+       "label": "Lid breaks free",
+       "time": 0.36,
+       "frame": 22,
+       "sound": "creak",
+       "gain": 1
+      },
+      {
+       "id": "lid_lands_on_its_stay",
+       "label": "Lid lands on its stay",
+       "time": 1.68,
+       "frame": 101,
+       "sound": "thudWood",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "id": "close",
+     "label": "Close",
+     "note": "Tips past balance and drops.",
+     "from": "open",
+     "to": "closed",
+     "loop": false,
+     "frames": 81,
+     "duration": 1.35,
+     "events": [
+      {
+       "id": "lid_tips",
+       "label": "Lid tips",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "creak",
+       "gain": 0.5
+      },
+      {
+       "id": "lid_slams",
+       "label": "Lid slams",
+       "time": 0.86,
+       "frame": 52,
+       "sound": "thudWood",
+       "gain": 1
+      },
+      {
+       "id": "hasp_drops",
+       "label": "Hasp drops",
+       "time": 1.12,
+       "frame": 67,
+       "sound": "clank",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": "locked",
+     "label": "Try the lid",
+     "note": "The lid jumps against the hasp twice.",
+     "from": "closed",
+     "to": "closed",
+     "loop": false,
+     "frames": 41,
+     "duration": 0.6833,
+     "events": [
+      {
+       "id": "hasp_catches",
+       "label": "Hasp catches",
+       "time": 0.12,
+       "frame": 7,
+       "sound": "rattle",
+       "gain": 1
+      },
+      {
+       "id": "hasp_catches_again",
+       "label": "Hasp catches again",
+       "time": 0.44,
+       "frame": 26,
+       "sound": "rattle",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "burst",
+     "label": "Burst open",
+     "note": "A reward opening with a fast lid.",
+     "from": "closed",
+     "to": "open",
+     "loop": false,
+     "frames": 70,
+     "duration": 1.1667,
+     "events": [
+      {
+       "id": "hasp_flies_up",
+       "label": "Hasp flies up",
+       "time": 0.02,
+       "frame": 1,
+       "sound": "latch",
+       "gain": 1
+      },
+      {
+       "id": "lid_hits_its_stay",
+       "label": "Lid hits its stay",
+       "time": 0.3,
+       "frame": 18,
+       "sound": "thudWood",
+       "gain": 1
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "body",
+     "size": [
+      0.9,
+      0.42,
+      0.03
+     ],
+     "center": [
+      0,
+      0.21,
+      0.262
+     ]
+    },
+    {
+     "part": "body",
+     "size": [
+      0.9,
+      0.42,
+      0.03
+     ],
+     "center": [
+      0,
+      0.21,
+      -0.262
+     ]
+    },
+    {
+     "part": "body",
+     "size": [
+      0.03,
+      0.42,
+      0.5
+     ],
+     "center": [
+      0.435,
+      0.21,
+      0
+     ]
+    },
+    {
+     "part": "body",
+     "size": [
+      0.03,
+      0.42,
+      0.5
+     ],
+     "center": [
+      -0.435,
+      0.21,
+      0
+     ]
+    },
+    {
+     "part": "body",
+     "size": [
+      0.86,
+      0.2,
+      0.5
+     ],
+     "center": [
+      0,
+      0.1,
+      0
+     ]
+    },
+    {
+     "part": "lid",
+     "size": [
+      0.904,
+      0.29848,
+      0.572
+     ],
+     "center": [
+      0,
+      0.13724,
+      0.27
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safe",
+   "name": "Dial safe",
+   "group": "Containers",
+   "note": "Three turns on the dial, a pull on the handle, and four bolts leave the frame.",
+   "file": "safe.glb",
+   "bytes": 613404,
+   "triangles": 7156,
+   "parts": [
+    "body",
+    "loot",
+    "door",
+    "dial",
+    "handle",
+    "bolts"
+   ],
+   "states": [
+    "locked",
+    "unlocked",
+    "open"
+   ],
+   "start": "locked",
+   "view": {
+    "yaw": 26,
+    "pitch": 10
+   },
+   "bounds": [
+    [
+     -0.553,
+     0,
+     -0.25
+    ],
+    [
+     0.3,
+     0.74,
+     0.824
+    ]
+   ],
+   "clips": [
+    {
+     "id": "unlock",
+     "label": "Dial the code",
+     "note": "Right, left, right, then the handle.",
+     "from": "locked",
+     "to": "unlocked",
+     "loop": false,
+     "frames": 177,
+     "duration": 2.95,
+     "events": [
+      {
+       "id": "dial_turns_right",
+       "label": "Dial turns right",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "ratchet",
+       "gain": 1
+      },
+      {
+       "id": "dial_turns_left",
+       "label": "Dial turns left",
+       "time": 0.95,
+       "frame": 57,
+       "sound": "ratchet",
+       "gain": 0.8
+      },
+      {
+       "id": "dial_finds_the_number",
+       "label": "Dial finds the number",
+       "time": 1.75,
+       "frame": 105,
+       "sound": "click",
+       "gain": 1
+      },
+      {
+       "id": "lock_drops_in",
+       "label": "Lock drops in",
+       "time": 2.3,
+       "frame": 138,
+       "sound": "latch",
+       "gain": 1
+      },
+      {
+       "id": "bolts_draw",
+       "label": "Bolts draw",
+       "time": 2.68,
+       "frame": 161,
+       "sound": "clank",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "open",
+     "label": "Open",
+     "note": "A dense, quiet door.",
+     "from": "unlocked",
+     "to": "open",
+     "loop": false,
+     "frames": 98,
+     "duration": 1.6333,
+     "events": [
+      {
+       "id": "seal_parts",
+       "label": "Seal parts",
+       "time": 0.08,
+       "frame": 5,
+       "sound": "hiss",
+       "gain": 0.4
+      },
+      {
+       "id": "door_stops",
+       "label": "Door stops",
+       "time": 1.3,
+       "frame": 78,
+       "sound": "thudMetal",
+       "gain": 0.4
+      }
+     ]
+    },
+    {
+     "id": "close",
+     "label": "Close",
+     "note": "Pushed shut.",
+     "from": "open",
+     "to": "unlocked",
+     "loop": false,
+     "frames": 65,
+     "duration": 1.0833,
+     "events": [
+      {
+       "id": "door_seats",
+       "label": "Door seats",
+       "time": 0.94,
+       "frame": 56,
+       "sound": "thudMetal",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "lock",
+     "label": "Lock",
+     "note": "Handle up, dial spun away.",
+     "from": "unlocked",
+     "to": "locked",
+     "loop": false,
+     "frames": 84,
+     "duration": 1.4,
+     "events": [
+      {
+       "id": "bolts_throw",
+       "label": "Bolts throw",
+       "time": 0.22,
+       "frame": 13,
+       "sound": "clank",
+       "gain": 1
+      },
+      {
+       "id": "dial_spins",
+       "label": "Dial spins",
+       "time": 0.44,
+       "frame": 26,
+       "sound": "ratchet",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "wrong",
+     "label": "Wrong code",
+     "note": "The handle will not move.",
+     "from": "locked",
+     "to": "locked",
+     "loop": false,
+     "frames": 111,
+     "duration": 1.85,
+     "events": [
+      {
+       "id": "dial_turns",
+       "label": "Dial turns",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "ratchet",
+       "gain": 1
+      },
+      {
+       "id": "handle_holds",
+       "label": "Handle holds",
+       "time": 1.16,
+       "frame": 70,
+       "sound": "rattle",
+       "gain": 1
+      },
+      {
+       "id": "handle_holds_again",
+       "label": "Handle holds again",
+       "time": 1.33,
+       "frame": 80,
+       "sound": "rattle",
+       "gain": 1
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "body",
+     "size": [
+      0.055,
+      0.68,
+      0.5
+     ],
+     "center": [
+      -0.2725,
+      0.4,
+      0
+     ]
+    },
+    {
+     "part": "body",
+     "size": [
+      0.055,
+      0.68,
+      0.5
+     ],
+     "center": [
+      0.2725,
+      0.4,
+      0
+     ]
+    },
+    {
+     "part": "body",
+     "size": [
+      0.6,
+      0.055,
+      0.5
+     ],
+     "center": [
+      0,
+      0.0875,
+      0
+     ]
+    },
+    {
+     "part": "body",
+     "size": [
+      0.6,
+      0.055,
+      0.5
+     ],
+     "center": [
+      0,
+      0.7125,
+      0
+     ]
+    },
+    {
+     "part": "body",
+     "size": [
+      0.6,
+      0.68,
+      0.04
+     ],
+     "center": [
+      0,
+      0.4,
+      -0.23
+     ]
+    },
+    {
+     "part": "door",
+     "size": [
+      0.588,
+      0.68,
+      0.118
+     ],
+     "center": [
+      0.304,
+      0,
+      -0.004
+     ]
+    }
+   ]
+  },
+  {
+   "id": "supply_crate",
+   "name": "Supply crate",
+   "group": "Containers",
+   "note": "Clamps spring down, gas struts take the lid, and the tray rises to meet you.",
+   "file": "supply_crate.glb",
+   "bytes": 662708,
+   "triangles": 7800,
+   "parts": [
+    "body",
+    "lid",
+    "clamps",
+    "tray",
+    "strut_l",
+    "rod_l",
+    "strut_r",
+    "rod_r"
+   ],
+   "states": [
+    "closed",
+    "open"
+   ],
+   "start": "closed",
+   "view": {
+    "yaw": 30,
+    "pitch": 19
+   },
+   "bounds": [
+    [
+     -0.543,
+     0,
+     -0.381
+    ],
+    [
+     0.543,
+     0.995,
+     0.409
+    ]
+   ],
+   "clips": [
+    {
+     "id": "open",
+     "label": "Open",
+     "note": "Clamps, lid, tray.",
+     "from": "closed",
+     "to": "open",
+     "loop": false,
+     "frames": 101,
+     "duration": 1.6833,
+     "events": [
+      {
+       "id": "clamps_drop",
+       "label": "Clamps drop",
+       "time": 0.14,
+       "frame": 8,
+       "sound": "clank",
+       "gain": 1
+      },
+      {
+       "id": "struts_push",
+       "label": "Struts push",
+       "time": 0.32,
+       "frame": 19,
+       "sound": "hiss",
+       "gain": 1
+      },
+      {
+       "id": "tray_rises",
+       "label": "Tray rises",
+       "time": 0.88,
+       "frame": 53,
+       "sound": "servo",
+       "gain": 1
+      },
+      {
+       "id": "supplies_ready",
+       "label": "Supplies ready",
+       "time": 1.46,
+       "frame": 88,
+       "sound": "beep",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "close",
+     "label": "Close",
+     "note": "Pressed down against the struts.",
+     "from": "open",
+     "to": "closed",
+     "loop": false,
+     "frames": 84,
+     "duration": 1.4,
+     "events": [
+      {
+       "id": "tray_sinks",
+       "label": "Tray sinks",
+       "time": 0.02,
+       "frame": 1,
+       "sound": "servo",
+       "gain": 0.7
+      },
+      {
+       "id": "lid_seals",
+       "label": "Lid seals",
+       "time": 0.96,
+       "frame": 58,
+       "sound": "thudMetal",
+       "gain": 0.6
+      },
+      {
+       "id": "clamps_bite",
+       "label": "Clamps bite",
+       "time": 1.22,
+       "frame": 73,
+       "sound": "latch",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "pop",
+     "label": "Pop open",
+     "note": "Dropped from orbit, opened in a hurry.",
+     "from": "closed",
+     "to": "open",
+     "loop": false,
+     "frames": 45,
+     "duration": 0.75,
+     "events": [
+      {
+       "id": "clamps_fly_off",
+       "label": "Clamps fly off",
+       "time": 0.04,
+       "frame": 2,
+       "sound": "clank",
+       "gain": 1
+      },
+      {
+       "id": "lid_bursts_up",
+       "label": "Lid bursts up",
+       "time": 0.1,
+       "frame": 6,
+       "sound": "hiss",
+       "gain": 1
+      },
+      {
+       "id": "lid_hits_its_stop",
+       "label": "Lid hits its stop",
+       "time": 0.33,
+       "frame": 20,
+       "sound": "thudMetal",
+       "gain": 0.6
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "body",
+     "size": [
+      0.98,
+      0.42,
+      0.58
+     ],
+     "center": [
+      0,
+      0.21,
+      0
+     ]
+    },
+    {
+     "part": "lid",
+     "size": [
+      0.992,
+      0.121,
+      0.595
+     ],
+     "center": [
+      0,
+      0.0445,
+      0.2775
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drawers",
+   "name": "Drawer cabinet",
+   "group": "Containers",
+   "note": "Wood on wood. Each drawer sticks, comes free and knocks against its stop.",
+   "file": "drawers.glb",
+   "bytes": 687540,
+   "triangles": 5924,
+   "parts": [
+    "cabinet",
+    "bottom",
+    "middle",
+    "top"
+   ],
+   "states": [
+    "closed",
+    "open",
+    "ransacked"
+   ],
+   "start": "closed",
+   "view": {
+    "yaw": 30,
+    "pitch": 17
+   },
+   "bounds": [
+    [
+     -0.4,
+     0,
+     -0.252
+    ],
+    [
+     0.4,
+     0.938,
+     0.612
+    ]
+   ],
+   "clips": [
+    {
+     "id": "open",
+     "label": "Open middle",
+     "note": "Sticks once, then slides.",
+     "from": "closed",
+     "to": "open",
+     "loop": false,
+     "frames": 58,
+     "duration": 0.9667,
+     "events": [
+      {
+       "id": "drawer_sticks",
+       "label": "Drawer sticks",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "knock",
+       "gain": 0.5
+      },
+      {
+       "id": "drawer_slides",
+       "label": "Drawer slides",
+       "time": 0.2,
+       "frame": 12,
+       "sound": "slideWood",
+       "gain": 1
+      },
+      {
+       "id": "drawer_meets_its_stop",
+       "label": "Drawer meets its stop",
+       "time": 0.78,
+       "frame": 47,
+       "sound": "knock",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "close",
+     "label": "Close middle",
+     "note": "One push.",
+     "from": "open",
+     "to": "closed",
+     "loop": false,
+     "frames": 35,
+     "duration": 0.5833,
+     "events": [
+      {
+       "id": "drawer_slides",
+       "label": "Drawer slides",
+       "time": 0.04,
+       "frame": 2,
+       "sound": "slideWood",
+       "gain": 0.7
+      },
+      {
+       "id": "drawer_closes",
+       "label": "Drawer closes",
+       "time": 0.45,
+       "frame": 27,
+       "sound": "thudWood",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": "ransack",
+     "label": "Ransack",
+     "note": "All three, badly.",
+     "from": "closed",
+     "to": "ransacked",
+     "loop": false,
+     "frames": 62,
+     "duration": 1.0333,
+     "events": [
+      {
+       "id": "bottom_drawer_hits_its_stop",
+       "label": "Bottom drawer hits its stop",
+       "time": 0.22,
+       "frame": 13,
+       "sound": "knock",
+       "gain": 1
+      },
+      {
+       "id": "top_drawer_hits_its_stop",
+       "label": "Top drawer hits its stop",
+       "time": 0.54,
+       "frame": 32,
+       "sound": "knock",
+       "gain": 1
+      },
+      {
+       "id": "middle_drawer_hits_its_stop",
+       "label": "Middle drawer hits its stop",
+       "time": 0.8,
+       "frame": 48,
+       "sound": "knock",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "tidy",
+     "label": "Tidy up",
+     "note": "Closed one at a time.",
+     "from": "ransacked",
+     "to": "closed",
+     "loop": false,
+     "frames": 75,
+     "duration": 1.25,
+     "events": [
+      {
+       "id": "bottom_drawer_closes",
+       "label": "Bottom drawer closes",
+       "time": 0.42,
+       "frame": 25,
+       "sound": "thudWood",
+       "gain": 0.6
+      },
+      {
+       "id": "middle_drawer_closes",
+       "label": "Middle drawer closes",
+       "time": 0.71,
+       "frame": 43,
+       "sound": "thudWood",
+       "gain": 0.5
+      },
+      {
+       "id": "top_drawer_closes",
+       "label": "Top drawer closes",
+       "time": 1.05,
+       "frame": 63,
+       "sound": "thudWood",
+       "gain": 0.6
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "cabinet",
+     "size": [
+      0.76,
+      0.94,
+      0.48
+     ],
+     "center": [
+      0,
+      0.47,
+      0
+     ]
+    },
+    {
+     "part": "top",
+     "size": [
+      0.692,
+      0.244,
+      0.48213
+     ],
+     "center": [
+      0,
+      0,
+      0.04107
+     ]
+    },
+    {
+     "part": "middle",
+     "size": [
+      0.692,
+      0.244,
+      0.48213
+     ],
+     "center": [
+      0,
+      0,
+      0.04107
+     ]
+    },
+    {
+     "part": "bottom",
+     "size": [
+      0.692,
+      0.244,
+      0.48213
+     ],
+     "center": [
+      0,
+      0,
+      0.04107
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sarcophagus",
+   "name": "Sarcophagus",
+   "group": "Containers",
+   "note": "Stone on stone in three shoves. The lid ends up skewed and overhanging.",
+   "file": "sarcophagus.glb",
+   "bytes": 438296,
+   "triangles": 1132,
+   "parts": [
+    "tomb",
+    "relic",
+    "lid"
+   ],
+   "states": [
+    "sealed",
+    "open"
+   ],
+   "start": "sealed",
+   "view": {
+    "yaw": -30,
+    "pitch": 23
+   },
+   "bounds": [
+    [
+     -1.18,
+     0,
+     -0.562
+    ],
+    [
+     2.145,
+     0.904,
+     0.54
+    ]
+   ],
+   "clips": [
+    {
+     "id": "open",
+     "label": "Push open",
+     "note": "Three shoves.",
+     "from": "sealed",
+     "to": "open",
+     "loop": false,
+     "frames": 161,
+     "duration": 2.6833,
+     "events": [
+      {
+       "id": "lid_grinds",
+       "label": "Lid grinds",
+       "time": 0.02,
+       "frame": 1,
+       "sound": "grind",
+       "gain": 1
+      },
+      {
+       "id": "second_shove",
+       "label": "Second shove",
+       "time": 0.94,
+       "frame": 56,
+       "sound": "grind",
+       "gain": 1
+      },
+      {
+       "id": "third_shove",
+       "label": "Third shove",
+       "time": 1.9,
+       "frame": 114,
+       "sound": "grind",
+       "gain": 1
+      },
+      {
+       "id": "lid_rests",
+       "label": "Lid rests",
+       "time": 2.58,
+       "frame": 155,
+       "sound": "thudStone",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": "close",
+     "label": "Seal",
+     "note": "One long push home.",
+     "from": "open",
+     "to": "sealed",
+     "loop": false,
+     "frames": 126,
+     "duration": 2.1,
+     "events": [
+      {
+       "id": "lid_grinds",
+       "label": "Lid grinds",
+       "time": 0.02,
+       "frame": 1,
+       "sound": "grind",
+       "gain": 1
+      },
+      {
+       "id": "lid_grinds_on",
+       "label": "Lid grinds on",
+       "time": 1,
+       "frame": 60,
+       "sound": "grind",
+       "gain": 0.8
+      },
+      {
+       "id": "lid_seats",
+       "label": "Lid seats",
+       "time": 2,
+       "frame": 120,
+       "sound": "thudStone",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "stir",
+     "label": "Something stirs",
+     "note": "Struck from inside. The lid hops.",
+     "from": "sealed",
+     "to": "sealed",
+     "loop": false,
+     "frames": 77,
+     "duration": 1.2833,
+     "events": [
+      {
+       "id": "a_blow_from_inside",
+       "label": "A blow from inside",
+       "time": 0.12,
+       "frame": 7,
+       "sound": "thudStone",
+       "gain": 0.5
+      },
+      {
+       "id": "a_harder_blow",
+       "label": "A harder blow",
+       "time": 0.88,
+       "frame": 53,
+       "sound": "thudStone",
+       "gain": 1
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "tomb",
+     "size": [
+      2.3,
+      0.71,
+      0.95
+     ],
+     "center": [
+      0,
+      0.355,
+      0
+     ]
+    },
+    {
+     "part": "lid",
+     "size": [
+      2.26,
+      0.1925,
+      1
+     ],
+     "center": [
+      0,
+      0.09625,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lever",
+   "name": "Floor lever",
+   "group": "Controls",
+   "note": "A signal-box lever. The hand catch has to lift before the notch lets go.",
+   "file": "lever.glb",
+   "bytes": 534028,
+   "triangles": 2828,
+   "parts": [
+    "base",
+    "arm",
+    "catch",
+    "grip"
+   ],
+   "states": [
+    "off",
+    "on"
+   ],
+   "start": "off",
+   "view": {
+    "yaw": 26,
+    "pitch": 12
+   },
+   "bounds": [
+    [
+     -0.468,
+     0,
+     -0.16
+    ],
+    [
+     0.491,
+     0.842,
+     0.16
+    ]
+   ],
+   "clips": [
+    {
+     "id": "pull",
+     "label": "Pull",
+     "note": "Squeeze, throw, drop into the notch.",
+     "from": "off",
+     "to": "on",
+     "loop": false,
+     "frames": 83,
+     "duration": 1.3833,
+     "events": [
+      {
+       "id": "catch_lifts",
+       "label": "Catch lifts",
+       "time": 0.02,
+       "frame": 1,
+       "sound": "click",
+       "gain": 1
+      },
+      {
+       "id": "arm_leaves_the_notch",
+       "label": "Arm leaves the notch",
+       "time": 0.2,
+       "frame": 12,
+       "sound": "creak",
+       "gain": 0.4
+      },
+      {
+       "id": "arm_hits_the_stop",
+       "label": "Arm hits the stop",
+       "time": 0.72,
+       "frame": 43,
+       "sound": "clank",
+       "gain": 1
+      },
+      {
+       "id": "catch_drops_in",
+       "label": "Catch drops in",
+       "time": 0.85,
+       "frame": 51,
+       "sound": "latch",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "push",
+     "label": "Push back",
+     "note": "Squeeze, throw, drop into the notch.",
+     "from": "on",
+     "to": "off",
+     "loop": false,
+     "frames": 83,
+     "duration": 1.3833,
+     "events": [
+      {
+       "id": "catch_lifts",
+       "label": "Catch lifts",
+       "time": 0.02,
+       "frame": 1,
+       "sound": "click",
+       "gain": 1
+      },
+      {
+       "id": "arm_leaves_the_notch",
+       "label": "Arm leaves the notch",
+       "time": 0.2,
+       "frame": 12,
+       "sound": "creak",
+       "gain": 0.4
+      },
+      {
+       "id": "arm_hits_the_stop",
+       "label": "Arm hits the stop",
+       "time": 0.72,
+       "frame": 43,
+       "sound": "clank",
+       "gain": 1
+      },
+      {
+       "id": "catch_drops_in",
+       "label": "Catch drops in",
+       "time": 0.85,
+       "frame": 51,
+       "sound": "latch",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "stuck",
+     "label": "Jam",
+     "note": "Pulled without lifting the catch.",
+     "from": "off",
+     "to": "off",
+     "loop": false,
+     "frames": 52,
+     "duration": 0.8667,
+     "events": [
+      {
+       "id": "catch_holds",
+       "label": "Catch holds",
+       "time": 0.07,
+       "frame": 4,
+       "sound": "rattle",
+       "gain": 1
+      },
+      {
+       "id": "catch_holds_again",
+       "label": "Catch holds again",
+       "time": 0.31,
+       "frame": 19,
+       "sound": "rattle",
+       "gain": 1
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "base",
+     "size": [
+      0.62,
+      0.328,
+      0.32
+     ],
+     "center": [
+      0,
+      0.164,
+      0
+     ]
+    },
+    {
+     "part": "arm",
+     "size": [
+      0.104,
+      0.917,
+      0.07
+     ],
+     "center": [
+      0,
+      0.4065,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guarded_button",
+   "name": "Guarded button",
+   "group": "Controls",
+   "note": "The guard snaps over center. The button bottoms out, clicks and returns slower than it fell.",
+   "file": "guarded_button.glb",
+   "bytes": 395412,
+   "triangles": 3220,
+   "parts": [
+    "light",
+    "base",
+    "button",
+    "guard"
+   ],
+   "states": [
+    "covered",
+    "ready"
+   ],
+   "start": "covered",
+   "view": {
+    "yaw": 28,
+    "pitch": 24
+   },
+   "bounds": [
+    [
+     -0.1,
+     0,
+     -0.164
+    ],
+    [
+     0.1,
+     0.2,
+     0.111
+    ]
+   ],
+   "clips": [
+    {
+     "id": "lift",
+     "label": "Lift guard",
+     "note": "Snaps over center.",
+     "from": "covered",
+     "to": "ready",
+     "loop": false,
+     "frames": 33,
+     "duration": 0.55,
+     "events": [
+      {
+       "id": "guard_snaps_open",
+       "label": "Guard snaps open",
+       "time": 0.3,
+       "frame": 18,
+       "sound": "click",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "press",
+     "label": "Press",
+     "note": "Down fast, up slow.",
+     "from": "ready",
+     "to": "ready",
+     "loop": false,
+     "frames": 77,
+     "duration": 1.2833,
+     "events": [
+      {
+       "id": "button_fires",
+       "label": "Button fires",
+       "time": 0.07,
+       "frame": 4,
+       "sound": "button",
+       "gain": 1
+      },
+      {
+       "id": "signal_turns_green",
+       "label": "Signal turns green",
+       "time": 0.14,
+       "frame": 8,
+       "sound": "beep",
+       "gain": 1
+      },
+      {
+       "id": "signal_resets",
+       "label": "Signal resets",
+       "time": 1.1,
+       "frame": 66,
+       "sound": null,
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "cover",
+     "label": "Close guard",
+     "note": "Flicked shut.",
+     "from": "ready",
+     "to": "covered",
+     "loop": false,
+     "frames": 27,
+     "duration": 0.45,
+     "events": [
+      {
+       "id": "guard_snaps_shut",
+       "label": "Guard snaps shut",
+       "time": 0.25,
+       "frame": 15,
+       "sound": "click",
+       "gain": 1
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "base",
+     "size": [
+      0.2,
+      0.081,
+      0.2064
+     ],
+     "center": [
+      0,
+      0.0405,
+      0.0032
+     ]
+    }
+   ]
+  },
+  {
+   "id": "valve",
+   "name": "Valve wheel",
+   "group": "Controls",
+   "note": "Breaks loose with a jerk. The stem climbs with the thread and the gauge follows late.",
+   "file": "valve.glb",
+   "bytes": 683116,
+   "triangles": 10778,
+   "parts": [
+    "pipe",
+    "needle",
+    "wheel"
+   ],
+   "states": [
+    "shut",
+    "open"
+   ],
+   "start": "shut",
+   "view": {
+    "yaw": 26,
+    "pitch": 11
+   },
+   "bounds": [
+    [
+     -0.516,
+     0,
+     -0.15
+    ],
+    [
+     0.516,
+     0.781,
+     0.453
+    ]
+   ],
+   "clips": [
+    {
+     "id": "open",
+     "label": "Open",
+     "note": "Two and a half turns.",
+     "from": "shut",
+     "to": "open",
+     "loop": false,
+     "frames": 210,
+     "duration": 3.5,
+     "events": [
+      {
+       "id": "wheel_strains",
+       "label": "Wheel strains",
+       "time": 0.1,
+       "frame": 6,
+       "sound": "squeak",
+       "gain": 0.6
+      },
+      {
+       "id": "thread_breaks_loose",
+       "label": "Thread breaks loose",
+       "time": 0.44,
+       "frame": 26,
+       "sound": "clank",
+       "gain": 1
+      },
+      {
+       "id": "pressure_builds",
+       "label": "Pressure builds",
+       "time": 0.7,
+       "frame": 42,
+       "sound": "hiss",
+       "gain": 1
+      },
+      {
+       "id": "second_turn",
+       "label": "Second turn",
+       "time": 1.5,
+       "frame": 90,
+       "sound": "squeak",
+       "gain": 0.4
+      },
+      {
+       "id": "wheel_stops",
+       "label": "Wheel stops",
+       "time": 2.7,
+       "frame": 162,
+       "sound": "click",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "close",
+     "label": "Close",
+     "note": "Wound down and pinched.",
+     "from": "open",
+     "to": "shut",
+     "loop": false,
+     "frames": 159,
+     "duration": 2.65,
+     "events": [
+      {
+       "id": "wheel_turns",
+       "label": "Wheel turns",
+       "time": 0.1,
+       "frame": 6,
+       "sound": "squeak",
+       "gain": 0.5
+      },
+      {
+       "id": "flow_slows",
+       "label": "Flow slows",
+       "time": 1.2,
+       "frame": 72,
+       "sound": "hiss",
+       "gain": 0.5
+      },
+      {
+       "id": "seat_pinches",
+       "label": "Seat pinches",
+       "time": 1.75,
+       "frame": 105,
+       "sound": "squeak",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "id": "seized",
+     "label": "Seized",
+     "note": "Rusted solid today.",
+     "from": "shut",
+     "to": "shut",
+     "loop": false,
+     "frames": 95,
+     "duration": 1.5833,
+     "events": [
+      {
+       "id": "wheel_strains",
+       "label": "Wheel strains",
+       "time": 0.12,
+       "frame": 7,
+       "sound": "squeak",
+       "gain": 0.6
+      },
+      {
+       "id": "wheel_strains_harder",
+       "label": "Wheel strains harder",
+       "time": 0.9,
+       "frame": 54,
+       "sound": "squeak",
+       "gain": 1
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "pipe",
+     "size": [
+      1.04,
+      0.3,
+      0.3
+     ],
+     "center": [
+      0,
+      0.42,
+      0
+     ]
+    },
+    {
+     "part": "pipe",
+     "size": [
+      0.9,
+      0.3,
+      0.2
+     ],
+     "center": [
+      0,
+      0.15,
+      0
+     ]
+    },
+    {
+     "part": "wheel",
+     "size": [
+      0.36758,
+      0.377,
+      0.3026
+     ],
+     "center": [
+      0,
+      0,
+      -0.0987
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pressure_plate",
+   "name": "Pressure plate",
+   "group": "Controls",
+   "note": "The slab sinks around a ring of light that was there all along.",
+   "file": "pressure_plate.glb",
+   "bytes": 448504,
+   "triangles": 3256,
+   "parts": [
+    "frame",
+    "slab"
+   ],
+   "states": [
+    "up",
+    "down"
+   ],
+   "start": "up",
+   "view": {
+    "yaw": 32,
+    "pitch": 30,
+    "lift": 0.4
+   },
+   "bounds": [
+    [
+     -0.589,
+     -0.005,
+     -0.589
+    ],
+    [
+     0.589,
+     0.151,
+     0.589
+    ]
+   ],
+   "clips": [
+    {
+     "id": "press",
+     "label": "Step on",
+     "note": "Gives, catches, drops.",
+     "from": "up",
+     "to": "down",
+     "loop": false,
+     "frames": 27,
+     "duration": 0.45,
+     "events": [
+      {
+       "id": "slab_gives",
+       "label": "Slab gives",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "grind",
+       "gain": 0.4
+      },
+      {
+       "id": "trigger_clicks",
+       "label": "Trigger clicks",
+       "time": 0.29,
+       "frame": 17,
+       "sound": "thudStone",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "release",
+     "label": "Step off",
+     "note": "Rises on a counterweight.",
+     "from": "down",
+     "to": "up",
+     "loop": false,
+     "frames": 62,
+     "duration": 1.0333,
+     "events": [
+      {
+       "id": "slab_rises",
+       "label": "Slab rises",
+       "time": 0.1,
+       "frame": 6,
+       "sound": "grind",
+       "gain": 0.6
+      },
+      {
+       "id": "slab_levels",
+       "label": "Slab levels",
+       "time": 0.92,
+       "frame": 55,
+       "sound": "click",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": "light_step",
+     "label": "Light step",
+     "note": "Not heavy enough.",
+     "from": "up",
+     "to": "up",
+     "loop": false,
+     "frames": 45,
+     "duration": 0.75,
+     "events": [
+      {
+       "id": "slab_gives",
+       "label": "Slab gives",
+       "time": 0.06,
+       "frame": 4,
+       "sound": "grind",
+       "gain": 0.35
+      },
+      {
+       "id": "slab_returns",
+       "label": "Slab returns",
+       "time": 0.6,
+       "frame": 36,
+       "sound": "click",
+       "gain": 0.4
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "frame",
+     "size": [
+      1.16,
+      0.1,
+      1.16
+     ],
+     "center": [
+      0,
+      0.05,
+      0
+     ]
+    },
+    {
+     "part": "slab",
+     "size": [
+      0.86,
+      0.111,
+      0.86
+     ],
+     "center": [
+      0,
+      0.0955,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knife_switch",
+   "name": "Knife switch",
+   "group": "Controls",
+   "note": "Two copper blades, two spring jaws. They grip on the way in and snap on the way out.",
+   "file": "knife_switch.glb",
+   "bytes": 733688,
+   "triangles": 2680,
+   "parts": [
+    "light",
+    "panel",
+    "arm"
+   ],
+   "states": [
+    "off",
+    "on"
+   ],
+   "start": "off",
+   "view": {
+    "yaw": 30,
+    "pitch": 10
+   },
+   "bounds": [
+    [
+     -0.19,
+     0,
+     -0.1
+    ],
+    [
+     0.19,
+     0.53,
+     0.323
+    ]
+   ],
+   "clips": [
+    {
+     "id": "throw",
+     "label": "Throw",
+     "note": "Slams through the jaws.",
+     "from": "off",
+     "to": "on",
+     "loop": false,
+     "frames": 45,
+     "duration": 0.75,
+     "events": [
+      {
+       "id": "blades_bite",
+       "label": "Blades bite",
+       "time": 0.33,
+       "frame": 20,
+       "sound": "clank",
+       "gain": 1
+      },
+      {
+       "id": "power_on",
+       "label": "Power on",
+       "time": 0.4,
+       "frame": 24,
+       "sound": "hum",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "pull",
+     "label": "Pull",
+     "note": "The jaws hold, then let go.",
+     "from": "on",
+     "to": "off",
+     "loop": false,
+     "frames": 38,
+     "duration": 0.6333,
+     "events": [
+      {
+       "id": "blades_snap_free",
+       "label": "Blades snap free",
+       "time": 0.21,
+       "frame": 13,
+       "sound": "latch",
+       "gain": 1
+      },
+      {
+       "id": "power_off",
+       "label": "Power off",
+       "time": 0.22,
+       "frame": 13,
+       "sound": "thudMetal",
+       "gain": 0.4
+      }
+     ]
+    },
+    {
+     "id": "trip",
+     "label": "Trip",
+     "note": "Overload throws it open.",
+     "from": "on",
+     "to": "off",
+     "loop": false,
+     "frames": 32,
+     "duration": 0.5333,
+     "events": [
+      {
+       "id": "breaker_trips",
+       "label": "Breaker trips",
+       "time": 0.02,
+       "frame": 1,
+       "sound": "clank",
+       "gain": 1
+      },
+      {
+       "id": "power_off",
+       "label": "Power off",
+       "time": 0.09,
+       "frame": 5,
+       "sound": "thudMetal",
+       "gain": 0.6
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "panel",
+     "size": [
+      0.34,
+      0.53,
+      0.05
+     ],
+     "center": [
+      0,
+      0.265,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "padlock",
+   "name": "Padlock",
+   "group": "Locks",
+   "note": "The key goes home, a quarter turn frees the shackle, and the spring throws it up.",
+   "file": "padlock.glb",
+   "bytes": 525656,
+   "triangles": 3888,
+   "parts": [
+    "body",
+    "shackle",
+    "key"
+   ],
+   "states": [
+    "locked",
+    "open"
+   ],
+   "start": "locked",
+   "view": {
+    "yaw": 28,
+    "pitch": 14
+   },
+   "bounds": [
+    [
+     -0.065,
+     0,
+     -0.035
+    ],
+    [
+     0.065,
+     0.136,
+     0.143
+    ]
+   ],
+   "clips": [
+    {
+     "id": "unlock",
+     "label": "Unlock",
+     "note": "In, turn, pop, swing.",
+     "from": "locked",
+     "to": "open",
+     "loop": false,
+     "frames": 120,
+     "duration": 2,
+     "events": [
+      {
+       "id": "key_finds_the_pins",
+       "label": "Key finds the pins",
+       "time": 0.3,
+       "frame": 18,
+       "sound": "click",
+       "gain": 0.5
+      },
+      {
+       "id": "key_goes_home",
+       "label": "Key goes home",
+       "time": 0.54,
+       "frame": 32,
+       "sound": "click",
+       "gain": 1
+      },
+      {
+       "id": "lock_turns",
+       "label": "Lock turns",
+       "time": 0.95,
+       "frame": 57,
+       "sound": "latch",
+       "gain": 1
+      },
+      {
+       "id": "shackle_pops",
+       "label": "Shackle pops",
+       "time": 1.02,
+       "frame": 61,
+       "sound": "clank",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": "lock",
+     "label": "Lock",
+     "note": "Swing back, press down, key out.",
+     "from": "open",
+     "to": "locked",
+     "loop": false,
+     "frames": 90,
+     "duration": 1.5,
+     "events": [
+      {
+       "id": "shackle_clicks_home",
+       "label": "Shackle clicks home",
+       "time": 0.55,
+       "frame": 33,
+       "sound": "latch",
+       "gain": 1
+      },
+      {
+       "id": "lock_turns_back",
+       "label": "Lock turns back",
+       "time": 0.86,
+       "frame": 52,
+       "sound": "click",
+       "gain": 1
+      },
+      {
+       "id": "key_slides_out",
+       "label": "Key slides out",
+       "time": 1.02,
+       "frame": 61,
+       "sound": "click",
+       "gain": 0.4
+      }
+     ]
+    },
+    {
+     "id": "wrong_key",
+     "label": "Wrong key",
+     "note": "Goes in. Will not turn.",
+     "from": "locked",
+     "to": "locked",
+     "loop": false,
+     "frames": 101,
+     "duration": 1.6833,
+     "events": [
+      {
+       "id": "key_goes_home",
+       "label": "Key goes home",
+       "time": 0.4,
+       "frame": 24,
+       "sound": "click",
+       "gain": 1
+      },
+      {
+       "id": "key_jams",
+       "label": "Key jams",
+       "time": 0.6,
+       "frame": 36,
+       "sound": "rattle",
+       "gain": 0.6
+      },
+      {
+       "id": "key_jams_again",
+       "label": "Key jams again",
+       "time": 0.78,
+       "frame": 47,
+       "sound": "rattle",
+       "gain": 0.6
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "body",
+     "size": [
+      0.08,
+      0.06,
+      0.03
+     ],
+     "center": [
+      0,
+      0.03,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lever_lock",
+   "name": "Lever lock",
+   "group": "Locks",
+   "note": "A cutaway. One turn of the key lifts the levers, throws the bolt and lets the levers fall.",
+   "file": "lever_lock.glb",
+   "bytes": 466268,
+   "triangles": 4348,
+   "parts": [
+    "case",
+    "bolt",
+    "lever_1",
+    "lever_2",
+    "lever_3",
+    "key"
+   ],
+   "states": [
+    "locked",
+    "unlocked"
+   ],
+   "start": "locked",
+   "view": {
+    "yaw": 24,
+    "pitch": 10
+   },
+   "bounds": [
+    [
+     -0.15,
+     0,
+     -0.06
+    ],
+    [
+     0.21,
+     0.201,
+     0.13
+    ]
+   ],
+   "clips": [
+    {
+     "id": "unlock",
+     "label": "Unlock",
+     "note": "One full turn.",
+     "from": "locked",
+     "to": "unlocked",
+     "loop": false,
+     "frames": 92,
+     "duration": 1.5333,
+     "events": [
+      {
+       "id": "levers_lift",
+       "label": "Levers lift",
+       "time": 0.42,
+       "frame": 25,
+       "sound": "click",
+       "gain": 0.6
+      },
+      {
+       "id": "bolt_draws",
+       "label": "Bolt draws",
+       "time": 0.84,
+       "frame": 50,
+       "sound": "latch",
+       "gain": 1
+      },
+      {
+       "id": "levers_fall",
+       "label": "Levers fall",
+       "time": 0.98,
+       "frame": 59,
+       "sound": "click",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "lock",
+     "label": "Lock",
+     "note": "The same turn, backwards.",
+     "from": "unlocked",
+     "to": "locked",
+     "loop": false,
+     "frames": 87,
+     "duration": 1.45,
+     "events": [
+      {
+       "id": "levers_lift",
+       "label": "Levers lift",
+       "time": 0.42,
+       "frame": 25,
+       "sound": "click",
+       "gain": 0.6
+      },
+      {
+       "id": "bolt_throws",
+       "label": "Bolt throws",
+       "time": 0.78,
+       "frame": 47,
+       "sound": "latch",
+       "gain": 1
+      },
+      {
+       "id": "levers_fall",
+       "label": "Levers fall",
+       "time": 0.92,
+       "frame": 55,
+       "sound": "click",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "blocked",
+     "label": "Wrong key",
+     "note": "Stopped by the first lever.",
+     "from": "locked",
+     "to": "locked",
+     "loop": false,
+     "frames": 89,
+     "duration": 1.4833,
+     "events": [
+      {
+       "id": "key_hits_a_lever",
+       "label": "Key hits a lever",
+       "time": 0.36,
+       "frame": 22,
+       "sound": "clank",
+       "gain": 0.4
+      },
+      {
+       "id": "key_hits_it_again",
+       "label": "Key hits it again",
+       "time": 0.76,
+       "frame": 46,
+       "sound": "clank",
+       "gain": 0.4
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "case",
+     "size": [
+      0.36,
+      0.2,
+      0.06
+     ],
+     "center": [
+      0.03,
+      0.1,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "combination_lock",
+   "name": "Combination lock",
+   "group": "Locks",
+   "note": "Four wheels, ten detents each. The code that ships is 4827.",
+   "file": "combination_lock.glb",
+   "bytes": 739364,
+   "triangles": 5736,
+   "parts": [
+    "body",
+    "wheel_1",
+    "wheel_2",
+    "wheel_3",
+    "wheel_4",
+    "shackle"
+   ],
+   "states": [
+    "locked",
+    "open"
+   ],
+   "start": "locked",
+   "view": {
+    "yaw": 22,
+    "pitch": 14
+   },
+   "bounds": [
+    [
+     -0.065,
+     0,
+     -0.084
+    ],
+    [
+     0.065,
+     0.136,
+     0.035
+    ]
+   ],
+   "clips": [
+    {
+     "id": "enter",
+     "label": "Enter 4827",
+     "note": "Each wheel clicks per digit.",
+     "from": "locked",
+     "to": "open",
+     "loop": false,
+     "frames": 188,
+     "duration": 3.1333,
+     "events": [
+      {
+       "id": "first_wheel",
+       "label": "First wheel",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "ratchet",
+       "gain": 0.5
+      },
+      {
+       "id": "second_wheel",
+       "label": "Second wheel",
+       "time": 0.55,
+       "frame": 33,
+       "sound": "ratchet",
+       "gain": 0.5
+      },
+      {
+       "id": "third_wheel",
+       "label": "Third wheel",
+       "time": 1.06,
+       "frame": 64,
+       "sound": "ratchet",
+       "gain": 0.5
+      },
+      {
+       "id": "fourth_wheel",
+       "label": "Fourth wheel",
+       "time": 1.58,
+       "frame": 95,
+       "sound": "ratchet",
+       "gain": 0.5
+      },
+      {
+       "id": "shackle_pops",
+       "label": "Shackle pops",
+       "time": 2.22,
+       "frame": 133,
+       "sound": "latch",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "scramble",
+     "label": "Lock and scramble",
+     "note": "Pressed shut, thumbed away.",
+     "from": "open",
+     "to": "locked",
+     "loop": false,
+     "frames": 87,
+     "duration": 1.45,
+     "events": [
+      {
+       "id": "shackle_clicks_home",
+       "label": "Shackle clicks home",
+       "time": 0.48,
+       "frame": 29,
+       "sound": "latch",
+       "gain": 1
+      },
+      {
+       "id": "wheels_scramble",
+       "label": "Wheels scramble",
+       "time": 0.68,
+       "frame": 41,
+       "sound": "ratchet",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "tug",
+     "label": "Tug",
+     "note": "Slack, but no give.",
+     "from": "locked",
+     "to": "locked",
+     "loop": false,
+     "frames": 26,
+     "duration": 0.4333,
+     "events": [
+      {
+       "id": "shackle_holds",
+       "label": "Shackle holds",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "rattle",
+       "gain": 1
+      },
+      {
+       "id": "shackle_holds_again",
+       "label": "Shackle holds again",
+       "time": 0.25,
+       "frame": 15,
+       "sound": "rattle",
+       "gain": 1
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "body",
+     "size": [
+      0.098,
+      0.05,
+      0.036
+     ],
+     "center": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slide_bolt",
+   "name": "Slide bolt",
+   "group": "Locks",
+   "note": "Lift the knob, run the bolt home, let the knob fall.",
+   "file": "slide_bolt.glb",
+   "bytes": 429676,
+   "triangles": 1488,
+   "parts": [
+    "boards",
+    "bolt"
+   ],
+   "states": [
+    "shut",
+    "open"
+   ],
+   "start": "shut",
+   "view": {
+    "yaw": 24,
+    "pitch": 12
+   },
+   "bounds": [
+    [
+     -0.32,
+     0,
+     -0.09
+    ],
+    [
+     0.3,
+     0.4,
+     0.058
+    ]
+   ],
+   "clips": [
+    {
+     "id": "draw",
+     "label": "Draw",
+     "note": "A dry start, then free.",
+     "from": "shut",
+     "to": "open",
+     "loop": false,
+     "frames": 55,
+     "duration": 0.9167,
+     "events": [
+      {
+       "id": "knob_lifts",
+       "label": "Knob lifts",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "click",
+       "gain": 0.6
+      },
+      {
+       "id": "bolt_slides",
+       "label": "Bolt slides",
+       "time": 0.18,
+       "frame": 11,
+       "sound": "slideMetal",
+       "gain": 0.7
+      },
+      {
+       "id": "knob_drops",
+       "label": "Knob drops",
+       "time": 0.72,
+       "frame": 43,
+       "sound": "latch",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "shoot",
+     "label": "Shoot",
+     "note": "Slapped across.",
+     "from": "open",
+     "to": "shut",
+     "loop": false,
+     "frames": 34,
+     "duration": 0.5667,
+     "events": [
+      {
+       "id": "bolt_slides",
+       "label": "Bolt slides",
+       "time": 0.1,
+       "frame": 6,
+       "sound": "slideMetal",
+       "gain": 0.5
+      },
+      {
+       "id": "bolt_lands",
+       "label": "Bolt lands",
+       "time": 0.24,
+       "frame": 14,
+       "sound": "clank",
+       "gain": 1
+      },
+      {
+       "id": "knob_drops",
+       "label": "Knob drops",
+       "time": 0.37,
+       "frame": 22,
+       "sound": "click",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "rattle",
+     "label": "Rattle",
+     "note": "Play in the keeps, nothing more.",
+     "from": "shut",
+     "to": "shut",
+     "loop": false,
+     "frames": 48,
+     "duration": 0.8,
+     "events": [
+      {
+       "id": "bolt_holds",
+       "label": "Bolt holds",
+       "time": 0.03,
+       "frame": 2,
+       "sound": "rattle",
+       "gain": 1
+      },
+      {
+       "id": "bolt_holds_again",
+       "label": "Bolt holds again",
+       "time": 0.26,
+       "frame": 16,
+       "sound": "rattle",
+       "gain": 0.7
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "boards",
+     "size": [
+      0.62,
+      0.4,
+      0.06
+     ],
+     "center": [
+      -0.01,
+      0.2,
+      -0.025
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keypad",
+   "name": "Keypad",
+   "group": "Locks",
+   "note": "Real key travel, four progress lamps and a signal that turns green. The code is 5916.",
+   "file": "keypad.glb",
+   "bytes": 435376,
+   "triangles": 2520,
+   "parts": [
+    "panel",
+    "stand",
+    "light",
+    "lamp_1",
+    "lamp_2",
+    "lamp_3",
+    "lamp_4",
+    "key_1",
+    "key_2",
+    "key_3",
+    "key_4",
+    "key_5",
+    "key_6",
+    "key_7",
+    "key_8",
+    "key_9",
+    "key_clear",
+    "key_0",
+    "key_enter"
+   ],
+   "states": [
+    "locked",
+    "unlocked"
+   ],
+   "start": "locked",
+   "view": {
+    "yaw": 24,
+    "pitch": 18
+   },
+   "bounds": [
+    [
+     -0.075,
+     0,
+     -0.083
+    ],
+    [
+     0.075,
+     0.223,
+     0.04
+    ]
+   ],
+   "clips": [
+    {
+     "id": "enter",
+     "label": "Enter 5916",
+     "note": "Four keys, four lamps, one signal.",
+     "from": "locked",
+     "to": "unlocked",
+     "loop": false,
+     "frames": 111,
+     "duration": 1.85,
+     "events": [
+      {
+       "id": "key_5",
+       "label": "Key 5",
+       "time": 0.1,
+       "frame": 6,
+       "sound": "key",
+       "gain": 0.8
+      },
+      {
+       "id": "key_9",
+       "label": "Key 9",
+       "time": 0.42000000000000004,
+       "frame": 25,
+       "sound": "key",
+       "gain": 0.8
+      },
+      {
+       "id": "key_1",
+       "label": "Key 1",
+       "time": 0.74,
+       "frame": 44,
+       "sound": "key",
+       "gain": 0.8
+      },
+      {
+       "id": "key_6",
+       "label": "Key 6",
+       "time": 1.06,
+       "frame": 64,
+       "sound": "key",
+       "gain": 0.8
+      },
+      {
+       "id": "enter",
+       "label": "Enter",
+       "time": 1.49,
+       "frame": 89,
+       "sound": "key",
+       "gain": 1
+      },
+      {
+       "id": "access_granted",
+       "label": "Access granted",
+       "time": 1.66,
+       "frame": 100,
+       "sound": "beep",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "wrong",
+     "label": "Wrong code",
+     "note": "Lamps blink out together.",
+     "from": "locked",
+     "to": "locked",
+     "loop": false,
+     "frames": 128,
+     "duration": 2.1333,
+     "events": [
+      {
+       "id": "key_2",
+       "label": "Key 2",
+       "time": 0.1,
+       "frame": 6,
+       "sound": "key",
+       "gain": 0.8
+      },
+      {
+       "id": "key_3",
+       "label": "Key 3",
+       "time": 0.42000000000000004,
+       "frame": 25,
+       "sound": "key",
+       "gain": 0.8
+      },
+      {
+       "id": "key_8",
+       "label": "Key 8",
+       "time": 0.74,
+       "frame": 44,
+       "sound": "key",
+       "gain": 0.8
+      },
+      {
+       "id": "key_0",
+       "label": "Key 0",
+       "time": 1.06,
+       "frame": 64,
+       "sound": "key",
+       "gain": 0.8
+      },
+      {
+       "id": "enter",
+       "label": "Enter",
+       "time": 1.49,
+       "frame": 89,
+       "sound": "key",
+       "gain": 1
+      },
+      {
+       "id": "access_denied",
+       "label": "Access denied",
+       "time": 1.66,
+       "frame": 100,
+       "sound": "deny",
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "relock",
+     "label": "Lock",
+     "note": "One press clears it.",
+     "from": "unlocked",
+     "to": "locked",
+     "loop": false,
+     "frames": 28,
+     "duration": 0.4667,
+     "events": [
+      {
+       "id": "clear",
+       "label": "Clear",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "key",
+       "gain": 1
+      },
+      {
+       "id": "locked",
+       "label": "Locked",
+       "time": 0.16,
+       "frame": 10,
+       "sound": "deny",
+       "gain": 0.6
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "panel",
+     "size": [
+      0.13,
+      0.21,
+      0.04
+     ],
+     "center": [
+      0,
+      0.108,
+      0.006
+     ]
+    },
+    {
+     "part": "stand",
+     "size": [
+      0.15,
+      0.09112,
+      0.12323
+     ],
+     "center": [
+      0,
+      0.04556,
+      -0.02162
+     ]
+    }
+   ]
+  },
+  {
+   "id": "winch",
+   "name": "Ratchet winch",
+   "group": "Machines",
+   "note": "The pawl drops into every tooth on the way up. On the way down it has to be held off.",
+   "file": "winch.glb",
+   "bytes": 744644,
+   "triangles": 6926,
+   "parts": [
+    "frame",
+    "drum",
+    "pawl",
+    "rope",
+    "load"
+   ],
+   "states": [
+    "lowered",
+    "raised"
+   ],
+   "start": "lowered",
+   "view": {
+    "yaw": 34,
+    "pitch": 10
+   },
+   "bounds": [
+    [
+     -0.41,
+     0,
+     -0.35
+    ],
+    [
+     0.615,
+     1.584,
+     0.35
+    ]
+   ],
+   "clips": [
+    {
+     "id": "raise",
+     "label": "Raise",
+     "note": "Three pulls on the crank.",
+     "from": "lowered",
+     "to": "raised",
+     "loop": false,
+     "frames": 222,
+     "duration": 3.7,
+     "events": [
+      {
+       "id": "ratchet_runs",
+       "label": "Ratchet runs",
+       "time": 0.08,
+       "frame": 5,
+       "sound": "ratchet",
+       "gain": 1
+      },
+      {
+       "id": "pawl_holds",
+       "label": "Pawl holds",
+       "time": 1.06,
+       "frame": 64,
+       "sound": "clank",
+       "gain": 0.5
+      },
+      {
+       "id": "second_pull",
+       "label": "Second pull",
+       "time": 1.3,
+       "frame": 78,
+       "sound": "ratchet",
+       "gain": 1
+      },
+      {
+       "id": "pawl_holds_again",
+       "label": "Pawl holds again",
+       "time": 2.18,
+       "frame": 131,
+       "sound": "clank",
+       "gain": 0.5
+      },
+      {
+       "id": "third_pull",
+       "label": "Third pull",
+       "time": 2.45,
+       "frame": 147,
+       "sound": "ratchet",
+       "gain": 1
+      },
+      {
+       "id": "load_hangs",
+       "label": "Load hangs",
+       "time": 3.46,
+       "frame": 208,
+       "sound": "clank",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": "lower",
+     "label": "Lower",
+     "note": "Pawl off, hand on the crank.",
+     "from": "raised",
+     "to": "lowered",
+     "loop": false,
+     "frames": 169,
+     "duration": 2.8167,
+     "events": [
+      {
+       "id": "pawl_lifts",
+       "label": "Pawl lifts",
+       "time": 0.1,
+       "frame": 6,
+       "sound": "click",
+       "gain": 1
+      },
+      {
+       "id": "rope_pays_out",
+       "label": "Rope pays out",
+       "time": 0.3,
+       "frame": 18,
+       "sound": "creak",
+       "gain": 0.5
+      },
+      {
+       "id": "load_lands",
+       "label": "Load lands",
+       "time": 2.46,
+       "frame": 148,
+       "sound": "thudWood",
+       "gain": 0.6
+      },
+      {
+       "id": "pawl_drops",
+       "label": "Pawl drops",
+       "time": 2.65,
+       "frame": 159,
+       "sound": "latch",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": "release",
+     "label": "Let go",
+     "note": "The crank spins and the load drops.",
+     "from": "raised",
+     "to": "lowered",
+     "loop": false,
+     "frames": 66,
+     "duration": 1.1,
+     "events": [
+      {
+       "id": "pawl_kicks_out",
+       "label": "Pawl kicks out",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "clank",
+       "gain": 1
+      },
+      {
+       "id": "load_hits_the_ground",
+       "label": "Load hits the ground",
+       "time": 0.54,
+       "frame": 32,
+       "sound": "thudWood",
+       "gain": 1
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "frame",
+     "size": [
+      0.08,
+      1.4,
+      0.6
+     ],
+     "center": [
+      -0.34,
+      0.7,
+      0
+     ]
+    },
+    {
+     "part": "frame",
+     "size": [
+      0.08,
+      1.4,
+      0.6
+     ],
+     "center": [
+      0.34,
+      0.7,
+      0
+     ]
+    },
+    {
+     "part": "load",
+     "size": [
+      0.25,
+      0.3885,
+      0.25
+     ],
+     "center": [
+      0,
+      -0.17375,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drawbridge",
+   "name": "Drawbridge",
+   "group": "Machines",
+   "note": "The chains run through the wall and pay out exactly as the deck falls.",
+   "file": "drawbridge.glb",
+   "bytes": 1591592,
+   "triangles": 14892,
+   "parts": [
+    "tower",
+    "deck",
+    "chain_l_0",
+    "chain_l_1",
+    "chain_l_2",
+    "chain_l_3",
+    "chain_l_4",
+    "chain_l_5",
+    "chain_l_6",
+    "chain_l_7",
+    "chain_l_8",
+    "chain_l_9",
+    "chain_l_10",
+    "chain_l_11",
+    "chain_l_12",
+    "chain_l_13",
+    "chain_l_14",
+    "chain_l_15",
+    "chain_l_16",
+    "chain_l_17",
+    "chain_l_18",
+    "chain_l_19",
+    "chain_l_20",
+    "chain_l_21",
+    "chain_l_22",
+    "chain_l_23",
+    "chain_l_24",
+    "chain_l_25",
+    "chain_l_26",
+    "chain_l_27",
+    "chain_l_28",
+    "chain_l_29",
+    "chain_r_0",
+    "chain_r_1",
+    "chain_r_2",
+    "chain_r_3",
+    "chain_r_4",
+    "chain_r_5",
+    "chain_r_6",
+    "chain_r_7",
+    "chain_r_8",
+    "chain_r_9",
+    "chain_r_10",
+    "chain_r_11",
+    "chain_r_12",
+    "chain_r_13",
+    "chain_r_14",
+    "chain_r_15",
+    "chain_r_16",
+    "chain_r_17",
+    "chain_r_18",
+    "chain_r_19",
+    "chain_r_20",
+    "chain_r_21",
+    "chain_r_22",
+    "chain_r_23",
+    "chain_r_24",
+    "chain_r_25",
+    "chain_r_26",
+    "chain_r_27",
+    "chain_r_28",
+    "chain_r_29"
+   ],
+   "states": [
+    "raised",
+    "lowered"
+   ],
+   "start": "raised",
+   "view": {
+    "yaw": 32,
+    "pitch": 11
+   },
+   "bounds": [
+    [
+     -1.62,
+     -0.035,
+     -0.599
+    ],
+    [
+     1.62,
+     3.26,
+     2.195
+    ]
+   ],
+   "clips": [
+    {
+     "id": "lower",
+     "label": "Lower",
+     "note": "Paid out hand over hand.",
+     "from": "raised",
+     "to": "lowered",
+     "loop": false,
+     "frames": 216,
+     "duration": 3.6,
+     "events": [
+      {
+       "id": "chains_take_the_load",
+       "label": "Chains take the load",
+       "time": 0.1,
+       "frame": 6,
+       "sound": "chain",
+       "gain": 1
+      },
+      {
+       "id": "chains_run",
+       "label": "Chains run",
+       "time": 1.1,
+       "frame": 66,
+       "sound": "chain",
+       "gain": 1
+      },
+      {
+       "id": "chains_run_on",
+       "label": "Chains run on",
+       "time": 2.2,
+       "frame": 132,
+       "sound": "chain",
+       "gain": 1
+      },
+      {
+       "id": "deck_lands",
+       "label": "Deck lands",
+       "time": 3.46,
+       "frame": 208,
+       "sound": "thudWood",
+       "gain": 1
+      },
+      {
+       "id": "way_is_clear",
+       "label": "Way is clear",
+       "time": 3.5,
+       "frame": 210,
+       "sound": null,
+       "gain": 1
+      }
+     ]
+    },
+    {
+     "id": "raise",
+     "label": "Raise",
+     "note": "Slow to lift, seats hard.",
+     "from": "lowered",
+     "to": "raised",
+     "loop": false,
+     "frames": 221,
+     "duration": 3.6833,
+     "events": [
+      {
+       "id": "deck_breaks_free",
+       "label": "Deck breaks free",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "creak",
+       "gain": 1
+      },
+      {
+       "id": "chains_haul",
+       "label": "Chains haul",
+       "time": 0.4,
+       "frame": 24,
+       "sound": "chain",
+       "gain": 1
+      },
+      {
+       "id": "chains_haul_on",
+       "label": "Chains haul on",
+       "time": 1.6,
+       "frame": 96,
+       "sound": "chain",
+       "gain": 1
+      },
+      {
+       "id": "chains_haul_on_again",
+       "label": "Chains haul on again",
+       "time": 2.7,
+       "frame": 162,
+       "sound": "chain",
+       "gain": 1
+      },
+      {
+       "id": "deck_seats",
+       "label": "Deck seats",
+       "time": 3.46,
+       "frame": 208,
+       "sound": "thudWood",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": "drop",
+     "label": "Cut loose",
+     "note": "Topples like a felled tree.",
+     "from": "raised",
+     "to": "lowered",
+     "loop": false,
+     "frames": 94,
+     "duration": 1.5667,
+     "events": [
+      {
+       "id": "chains_let_go",
+       "label": "Chains let go",
+       "time": 0.02,
+       "frame": 1,
+       "sound": "chain",
+       "gain": 1
+      },
+      {
+       "id": "deck_slams_down",
+       "label": "Deck slams down",
+       "time": 1.23,
+       "frame": 74,
+       "sound": "thudWood",
+       "gain": 1
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "tower",
+     "size": [
+      0.75,
+      2.9,
+      0.44
+     ],
+     "center": [
+      -1.245,
+      1.45,
+      -0.22
+     ]
+    },
+    {
+     "part": "tower",
+     "size": [
+      0.75,
+      2.9,
+      0.44
+     ],
+     "center": [
+      1.245,
+      1.45,
+      -0.22
+     ]
+    },
+    {
+     "part": "tower",
+     "size": [
+      1.75,
+      0.5,
+      0.44
+     ],
+     "center": [
+      0,
+      2.65,
+      -0.22
+     ]
+    },
+    {
+     "part": "deck",
+     "size": [
+      1.74,
+      0.20211,
+      2.103
+     ],
+     "center": [
+      0,
+      0.01505,
+      1.0235
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scissor_lift",
+   "name": "Scissor lift",
+   "group": "Machines",
+   "note": "Every arm angle is solved from the platform height, so the pins never drift apart.",
+   "file": "scissor_lift.glb",
+   "bytes": 843172,
+   "triangles": 10140,
+   "parts": [
+    "light",
+    "base",
+    "platform",
+    "arm_1a",
+    "arm_1b",
+    "arm_2a",
+    "arm_2b",
+    "ram",
+    "piston"
+   ],
+   "states": [
+    "lowered",
+    "raised"
+   ],
+   "start": "lowered",
+   "view": {
+    "yaw": 32,
+    "pitch": 11
+   },
+   "bounds": [
+    [
+     -0.59,
+     0,
+     -0.343
+    ],
+    [
+     0.59,
+     1.796,
+     0.363
+    ]
+   ],
+   "clips": [
+    {
+     "id": "raise",
+     "label": "Raise",
+     "note": "Soft start, soft stop, a little spring.",
+     "from": "lowered",
+     "to": "raised",
+     "loop": false,
+     "frames": 195,
+     "duration": 3.25,
+     "events": [
+      {
+       "id": "signal_turns_green",
+       "label": "Signal turns green",
+       "time": 0.02,
+       "frame": 1,
+       "sound": "beep",
+       "gain": 1
+      },
+      {
+       "id": "pump_runs",
+       "label": "Pump runs",
+       "time": 0.18,
+       "frame": 11,
+       "sound": "motor",
+       "gain": 1
+      },
+      {
+       "id": "pump_runs_on",
+       "label": "Pump runs on",
+       "time": 1.4,
+       "frame": 84,
+       "sound": "motor",
+       "gain": 0.9
+      },
+      {
+       "id": "platform_stops",
+       "label": "Platform stops",
+       "time": 2.65,
+       "frame": 159,
+       "sound": "hiss",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "id": "lower",
+     "label": "Lower",
+     "note": "Bleeds down and settles.",
+     "from": "raised",
+     "to": "lowered",
+     "loop": false,
+     "frames": 152,
+     "duration": 2.5333,
+     "events": [
+      {
+       "id": "valve_opens",
+       "label": "Valve opens",
+       "time": 0.05,
+       "frame": 3,
+       "sound": "hiss",
+       "gain": 1
+      },
+      {
+       "id": "platform_lands",
+       "label": "Platform lands",
+       "time": 2.32,
+       "frame": 139,
+       "sound": "thudMetal",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "id": "overload",
+     "label": "Overload",
+     "note": "Strains, gives up, sinks.",
+     "from": "lowered",
+     "to": "lowered",
+     "loop": false,
+     "frames": 132,
+     "duration": 2.2,
+     "events": [
+      {
+       "id": "pump_strains",
+       "label": "Pump strains",
+       "time": 0.1,
+       "frame": 6,
+       "sound": "motor",
+       "gain": 1
+      },
+      {
+       "id": "overload_alarm",
+       "label": "Overload alarm",
+       "time": 0.85,
+       "frame": 51,
+       "sound": "deny",
+       "gain": 1
+      },
+      {
+       "id": "platform_lands",
+       "label": "Platform lands",
+       "time": 1.85,
+       "frame": 111,
+       "sound": "thudMetal",
+       "gain": 0.6
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "base",
+     "size": [
+      1.14,
+      0.13,
+      0.6872
+     ],
+     "center": [
+      0,
+      0.065,
+      0.0086
+     ]
+    },
+    {
+     "part": "platform",
+     "size": [
+      1.18,
+      0.08,
+      0.66
+     ],
+     "center": [
+      0,
+      0.045,
+      0
+     ]
+    },
+    {
+     "part": "platform",
+     "size": [
+      1.18,
+      0.42,
+      0.04
+     ],
+     "center": [
+      0,
+      0.29,
+      0.305
+     ]
+    },
+    {
+     "part": "platform",
+     "size": [
+      1.18,
+      0.42,
+      0.04
+     ],
+     "center": [
+      0,
+      0.29,
+      -0.305
+     ]
+    },
+    {
+     "part": "platform",
+     "size": [
+      0.04,
+      0.42,
+      0.6
+     ],
+     "center": [
+      -0.555,
+      0.29,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gear_engine",
+   "name": "Gear engine",
+   "group": "Machines",
+   "note": "Forty-eight, twenty-four and sixteen teeth. Start, loop and stop join at matching speed.",
+   "file": "gear_engine.glb",
+   "bytes": 658336,
+   "triangles": 8880,
+   "parts": [
+    "frame",
+    "main",
+    "second",
+    "third",
+    "rod",
+    "slider"
+   ],
+   "states": [
+    "stopped",
+    "running"
+   ],
+   "start": "stopped",
+   "view": {
+    "yaw": 22,
+    "pitch": 9
+   },
+   "bounds": [
+    [
+     -0.58,
+     0,
+     -0.15
+    ],
+    [
+     0.56,
+     0.76,
+     0.15
+    ]
+   ],
+   "clips": [
+    {
+     "id": "start",
+     "label": "Start",
+     "note": "Winds up over one turn.",
+     "from": "stopped",
+     "to": "running",
+     "loop": false,
+     "frames": 240,
+     "duration": 4,
+     "events": [
+      {
+       "id": "gears_take_up",
+       "label": "Gears take up",
+       "time": 0.02,
+       "frame": 1,
+       "sound": "clank",
+       "gain": 0.5
+      },
+      {
+       "id": "gears_wind_up",
+       "label": "Gears wind up",
+       "time": 0.4,
+       "frame": 24,
+       "sound": "motor",
+       "gain": 0.6
+      },
+      {
+       "id": "gears_run",
+       "label": "Gears run",
+       "time": 2,
+       "frame": 120,
+       "sound": "motor",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "id": "run",
+     "label": "Keep running",
+     "note": "Loops without a seam.",
+     "from": "running",
+     "to": "running",
+     "loop": true,
+     "frames": 120,
+     "duration": 2,
+     "events": [
+      {
+       "id": "gears_run",
+       "label": "Gears run",
+       "time": 0.02,
+       "frame": 1,
+       "sound": "motor",
+       "gain": 0.7
+      },
+      {
+       "id": "gears_run_on",
+       "label": "Gears run on",
+       "time": 1,
+       "frame": 60,
+       "sound": "motor",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "id": "stop",
+     "label": "Stop",
+     "note": "Coasts through one last turn.",
+     "from": "running",
+     "to": "stopped",
+     "loop": false,
+     "frames": 240,
+     "duration": 4,
+     "events": [
+      {
+       "id": "power_cut",
+       "label": "Power cut",
+       "time": 0.02,
+       "frame": 1,
+       "sound": "click",
+       "gain": 1
+      },
+      {
+       "id": "gears_coast",
+       "label": "Gears coast",
+       "time": 0.1,
+       "frame": 6,
+       "sound": "motor",
+       "gain": 0.5
+      },
+      {
+       "id": "gears_stop",
+       "label": "Gears stop",
+       "time": 3.85,
+       "frame": 231,
+       "sound": "clank",
+       "gain": 0.3
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "part": "frame",
+     "size": [
+      1.14,
+      0.76,
+      0.3
+     ],
+     "center": [
+      -0.01,
+      0.38,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}
